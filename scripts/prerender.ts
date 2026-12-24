@@ -426,16 +426,16 @@ function generatePageHtml(template: string, page: PagePrerenderMeta): string {
       : 'text-stone-300 hover:text-white';
 
   const prerenderedRootHtml = `
-    <div class="min-h-screen bg-[#040908] text-stone-100 flex flex-col selection:bg-emerald-400/25 selection:text-emerald-200 relative overflow-x-hidden">
+    <div class="min-h-screen bg-[#040908] text-stone-100 flex flex-col selection:bg-emerald-400/25 selection:text-emerald-200 relative overflow-x-clip">
       <!-- Top Public Header -->
-      <header class="sticky top-0 z-40 w-full border-b border-white/[0.08] bg-stone-950/90 backdrop-blur-xl">
-        <div class="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 py-3.5">
+      <header class="sticky top-0 z-40 w-full border-b border-transparent bg-transparent">
+        <div class="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4">
           <a href="/" class="flex items-center gap-2.5 group cursor-pointer" aria-label="Speak in Progress Home">
             <span class="text-base sm:text-lg font-extrabold tracking-tight text-white font-brand">
               Speak in Progress
             </span>
           </a>
-          <nav aria-label="Main Navigation" class="hidden md:flex items-center gap-1.5 bg-stone-900/60 p-1 rounded-xl border border-white/5 text-xs font-mono">
+          <nav aria-label="Main Navigation" class="hidden md:flex items-center gap-1.5 p-1 rounded-xl border border-transparent text-xs font-mono">
             <a href="/" class="px-3 py-1.5 rounded-lg ${pageNavActive('home')}">Home</a>
             <a href="/features" class="px-3 py-1.5 rounded-lg ${pageNavActive('features')}">Features</a>
             <a href="/how-it-works" class="px-3 py-1.5 rounded-lg ${pageNavActive('howItWorks')}">How It Works</a>

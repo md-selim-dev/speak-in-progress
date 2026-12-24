@@ -221,7 +221,7 @@ export default function App() {
   // --- Authorized Owner Studio Workspace ---
   return (
     <div
-      className="min-h-screen flex flex-col text-stone-100 transition-colors duration-700 relative isolate overflow-x-hidden selection:bg-emerald-400/25 selection:text-emerald-200"
+      className="min-h-screen flex flex-col text-stone-100 transition-colors duration-700 relative isolate overflow-x-clip selection:bg-emerald-400/25 selection:text-emerald-200"
       style={{ backgroundColor: activeBrand.colors.primary.hex }}
     >
       {/* Subtle ambient acoustic wave background for studio focus */}

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { BrandIdentity } from '../types';
 import { LogoMark } from './LogoMark';
 import { User } from 'firebase/auth';
@@ -26,9 +26,27 @@ export const Header: React.FC<HeaderProps> = ({
   currentUser,
   onSignOut,
 }) => {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-white/[0.08] bg-stone-950/85 backdrop-blur-xl shadow-card-elevated">
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-8 px-6 py-3.5">
+    <header className="sticky top-0 z-40 w-full">
+      {/* Animated frosted glass surface (hidden at top, glides in smoothly on scroll) */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 border-b border-white/[0.1] bg-stone-950/88 backdrop-blur-xl shadow-card-elevated transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] ${
+          isScrolled ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-1.5'
+        }`}
+      />
+      <div className="relative z-10 max-w-7xl mx-auto flex items-center justify-between gap-8 px-6 py-3.5">
         {/* Zone 1: Brand Wordmark (Single text element in display face, no clutter) */}
         <button
           onClick={() => setActiveTab('identity')}
@@ -128,7 +146,13 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       {/* Mobile nav strip */}
-      <div className="md:hidden flex items-center justify-between border-t border-white/[0.06] px-4 py-2 bg-stone-950/90 overflow-x-auto text-xs font-medium text-stone-400 gap-4">
+      <div
+        className={`relative z-10 md:hidden flex items-center justify-between border-t px-4 py-2 overflow-x-auto text-xs font-medium text-stone-400 gap-4 transition-[background-color,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          isScrolled
+            ? 'border-white/[0.06] bg-stone-950/90'
+            : 'border-white/[0.04] bg-transparent'
+        }`}
+      >
         {[
           { id: 'teleprompter', label: 'Teleprompter' },
           { id: 'identity', label: 'Identity' },

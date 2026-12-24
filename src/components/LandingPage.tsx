@@ -83,6 +83,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
     return typeof window !== 'undefined' ? getPageFromPath(window.location.pathname) : 'home';
   });
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
+  const [isScrolled, setIsScrolled] = useState<boolean>(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 24);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -156,14 +166,25 @@ export const LandingPage: React.FC<LandingPageProps> = ({
     { id: 'faq', label: 'FAQ' },
   ];
 
+  const showStickySurface = isScrolled || isMobileMenuOpen;
+
   return (
-    <div className="min-h-screen bg-[#040908] text-stone-100 flex flex-col selection:bg-emerald-400/25 selection:text-emerald-200 relative isolate overflow-x-hidden">
+    <div className="min-h-screen bg-[#040908] text-stone-100 flex flex-col selection:bg-emerald-400/25 selection:text-emerald-200 relative isolate overflow-x-clip">
       {/* Aesthetic animated brand-matched space wave background */}
       <WaveBackground accentHex={activeBrand.colors.accent.hex} intensity="hero" />
 
-      {/* Top Public Header */}
-      <header className="sticky top-0 z-40 w-full border-b border-white/[0.08] bg-stone-950/90 backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 py-3 sm:py-3.5">
+      {/* Top Public Sticky Header — seamless over hero at top, softly glides in frosted backing on scroll */}
+      <header className="sticky top-0 z-40 w-full">
+        {/* Animated frosted glass surface (hidden at top, glides in smoothly on scroll) */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 border-b border-white/[0.09] bg-[#040908]/82 backdrop-blur-xl shadow-[0_14px_40px_-14px_rgba(0,0,0,0.8)] transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] ${
+            showStickySurface
+              ? 'opacity-100 translate-y-0'
+              : 'opacity-0 -translate-y-1.5'
+          }`}
+        />
+        <div className="relative z-10 max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4">
           {/* Logo & Brand Identity */}
           <a
             href="/"
@@ -186,7 +207,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </a>
 
           {/* Desktop Navigation Links (Crawlable <a> tags for SEO) */}
-          <nav aria-label="Main Navigation" className="hidden md:flex items-center gap-1 lg:gap-1.5 bg-stone-900/60 p-1 rounded-xl border border-white/5">
+          <nav
+            aria-label="Main Navigation"
+            className={`hidden md:flex items-center gap-1 lg:gap-1.5 p-1 rounded-xl border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              showStickySurface
+                ? 'bg-stone-900/55 border-white/[0.06]'
+                : 'bg-transparent border-transparent'
+            }`}
+          >
             {navLinks.map((link) => {
               const isActive = currentPage === link.id;
               const linkPath = SITE_CONFIG.pages[link.id]?.path || '/';
@@ -201,7 +229,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer ${
                     isActive
                       ? 'bg-emerald-500/15 text-emerald-300 font-bold border border-emerald-500/30 shadow-sm'
-                      : 'text-stone-300 hover:text-white hover:bg-white/[0.04]'
+                      : 'text-stone-300 hover:text-white hover:bg-white/[0.05]'
                   }`}
                 >
                   {link.label}
@@ -260,7 +288,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
         {/* Mobile Navigation Drawer (Crawlable <a> tags) */}
         {isMobileMenuOpen && (
-          <nav aria-label="Mobile Navigation" className="md:hidden border-t border-white/[0.08] bg-stone-950/95 backdrop-blur-2xl px-4 py-4 space-y-2 animate-fade-in">
+          <nav aria-label="Mobile Navigation" className="relative z-10 md:hidden border-t border-white/[0.08] bg-stone-950/95 backdrop-blur-2xl px-4 py-4 space-y-2 animate-fade-in">
             {navLinks.map((link) => {
               const isActive = currentPage === link.id;
               const linkPath = SITE_CONFIG.pages[link.id]?.path || '/';
