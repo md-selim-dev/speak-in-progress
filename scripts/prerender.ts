@@ -426,7 +426,7 @@ function generatePageHtml(template: string, page: PagePrerenderMeta): string {
       : 'text-stone-300 hover:text-white';
 
   const prerenderedRootHtml = `
-    <div class="min-h-screen bg-[#030705] text-stone-100 flex flex-col selection:bg-emerald-400/25 selection:text-emerald-200 relative overflow-x-hidden">
+    <div class="min-h-screen bg-[#040908] text-stone-100 flex flex-col selection:bg-emerald-400/25 selection:text-emerald-200 relative overflow-x-hidden">
       <!-- Top Public Header -->
       <header class="sticky top-0 z-40 w-full border-b border-white/[0.08] bg-stone-950/90 backdrop-blur-xl">
         <div class="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 py-3.5">

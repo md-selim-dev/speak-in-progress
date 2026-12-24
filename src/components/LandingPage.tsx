@@ -6,6 +6,7 @@
 import React, { useState, useEffect } from 'react';
 import { BrandIdentity } from '../types';
 import { LogoMark } from './LogoMark';
+import { WaveBackground } from './WaveBackground';
 import {
   Radio,
   BookOpen,
@@ -156,12 +157,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   ];
 
   return (
-    <div className="min-h-screen bg-[#030705] text-stone-100 flex flex-col selection:bg-emerald-400/25 selection:text-emerald-200 relative overflow-x-hidden">
-      {/* Ambient background glow */}
-      <div
-        className="fixed top-8 sm:top-12 left-1/2 -translate-x-1/2 w-[90vw] max-w-[700px] h-[240px] sm:h-[350px] rounded-full blur-[100px] sm:blur-[140px] opacity-15 pointer-events-none -z-10"
-        style={{ backgroundColor: activeBrand.colors.accent.hex }}
-      />
+    <div className="min-h-screen bg-[#040908] text-stone-100 flex flex-col selection:bg-emerald-400/25 selection:text-emerald-200 relative isolate overflow-x-hidden">
+      {/* Aesthetic animated brand-matched space wave background */}
+      <WaveBackground accentHex={activeBrand.colors.accent.hex} intensity="hero" />
 
       {/* Top Public Header */}
       <header className="sticky top-0 z-40 w-full border-b border-white/[0.08] bg-stone-950/90 backdrop-blur-xl">
@@ -307,7 +305,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       <main
         itemScope
         itemType="https://schema.org/WebPage"
-        className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16 space-y-12 sm:space-y-16"
+        className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16 space-y-12 sm:space-y-16"
       >
         {currentPage !== 'home' ? (
           <div className="space-y-8">
@@ -388,12 +386,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <h1
             itemProp="name"
             className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight font-brand leading-[1.18] sm:leading-[1.15]"
+            style={{ textShadow: '0 4px 28px rgba(0, 0, 0, 0.65)' }}
           >
             Documenting Real English Fluency,{' '}
             <span
               className="bg-clip-text text-transparent bg-gradient-to-r"
               style={{
-                backgroundImage: `linear-gradient(to right, #FFFFFF, ${activeBrand.colors.accent.hex}, #A7F3D0)`,
+                backgroundImage: `linear-gradient(to right, #FFFFFF 0%, #D1FAE5 42%, ${activeBrand.colors.accent.hex} 100%)`,
+                filter: 'drop-shadow(0 2px 16px rgba(16, 185, 129, 0.22))',
               }}
             >
               One Authentic Day at a Time.
@@ -981,7 +981,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       </main>
 
       {/* Clean Public Footer (Without Internal Infrastructure Jargon) */}
-      <footer className="border-t border-white/[0.08] bg-stone-950/95 py-10 sm:py-14 px-4 sm:px-6 lg:px-8 text-xs text-stone-400 mt-16 sm:mt-24">
+      <footer className="relative z-10 border-t border-white/[0.08] bg-stone-950/95 py-10 sm:py-14 px-4 sm:px-6 lg:px-8 text-xs text-stone-400 mt-16 sm:mt-24">
         <div className="max-w-7xl mx-auto space-y-10">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 lg:gap-12">
             {/* Col 1: Brand & Slogan */}

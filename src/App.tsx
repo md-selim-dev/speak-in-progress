@@ -11,6 +11,7 @@ import { User } from 'firebase/auth';
 import { onAuthUserChanged, signInWithGoogle, signOutUser } from './lib/firebase';
 import { isAuthorizedOwner } from './lib/authConfig';
 import { LogoMark } from './components/LogoMark';
+import { WaveBackground } from './components/WaveBackground';
 import { updatePageSEO } from './lib/seoHelper';
 
 // Lazy-load private studio modules so public SEO pages never bundle or expose workspace code
@@ -220,14 +221,11 @@ export default function App() {
   // --- Authorized Owner Studio Workspace ---
   return (
     <div
-      className="min-h-screen flex flex-col text-stone-100 transition-colors duration-700 relative overflow-x-hidden selection:bg-emerald-400/25 selection:text-emerald-200"
+      className="min-h-screen flex flex-col text-stone-100 transition-colors duration-700 relative isolate overflow-x-hidden selection:bg-emerald-400/25 selection:text-emerald-200"
       style={{ backgroundColor: activeBrand.colors.primary.hex }}
     >
-      {/* Ambient background glow orb with smooth floating animation */}
-      <div
-        className="fixed top-12 left-1/2 -translate-x-1/2 w-[700px] h-[350px] rounded-full blur-[140px] opacity-15 pointer-events-none transition-all duration-1000 -z-10"
-        style={{ backgroundColor: activeBrand.colors.accent.hex }}
-      />
+      {/* Subtle ambient acoustic wave background for studio focus */}
+      <WaveBackground accentHex={activeBrand.colors.accent.hex} intensity="subtle" />
 
       <Suspense
         fallback={
@@ -250,7 +248,7 @@ export default function App() {
         />
 
         {/* Main Content View with transition */}
-        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
           {activeTab === 'teleprompter' && (
             <div className="animate-fade-in">
               <TeleprompterStudioView activeBrand={activeBrand} />
@@ -288,7 +286,7 @@ export default function App() {
       </Suspense>
 
       {/* Quiet, Human Editorial Footer */}
-      <footer className="border-t border-white/[0.08] bg-stone-950/90 py-8 px-6 text-xs text-stone-400">
+      <footer className="relative z-10 border-t border-white/[0.08] bg-stone-950/90 py-8 px-6 text-xs text-stone-400">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <span
