@@ -434,9 +434,6 @@ function generatePageHtml(template: string, page: PagePrerenderMeta): string {
             <span class="text-base sm:text-lg font-extrabold tracking-tight text-white font-brand">
               Speak in Progress
             </span>
-            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full border border-white/10 uppercase tracking-widest text-stone-400 bg-white/[0.03] hidden lg:inline">
-              CREATOR STUDIO
-            </span>
           </a>
           <nav aria-label="Main Navigation" class="hidden md:flex items-center gap-1.5 bg-stone-900/60 p-1 rounded-xl border border-white/5 text-xs font-mono">
             <a href="/" class="px-3 py-1.5 rounded-lg ${pageNavActive('home')}">Home</a>

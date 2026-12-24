@@ -184,9 +184,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               >
                 Speak in Progress
               </span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full border border-white/10 uppercase tracking-widest text-stone-400 bg-white/[0.03] hidden lg:inline shrink-0">
-                CREATOR STUDIO
-              </span>
             </div>
           </a>
 
