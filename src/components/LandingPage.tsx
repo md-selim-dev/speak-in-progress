@@ -201,7 +201,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               : 'opacity-0 -translate-y-1.5'
           }`}
         />
-        <div className="relative z-10 max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4">
+        <div className="relative z-10 max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4 px-3.5 sm:px-6 lg:px-8 py-3 sm:py-4">
           {/* Logo & Brand Identity */}
           <a
             href="/"
@@ -209,13 +209,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               e.preventDefault();
               navigateTo('home');
             }}
-            className="flex items-center gap-2.5 sm:gap-3 min-w-0 text-left group cursor-pointer focus:outline-none"
+            className="flex items-center gap-2 sm:gap-3 min-w-0 text-left group cursor-pointer focus:outline-none"
             aria-label="Speak in Progress — Home"
           >
             <LogoMark brand={activeBrand} size="xs" layout="icon-only" isAnimated={true} />
             <div className="flex items-center gap-2 min-w-0">
               <span
-                className="text-base sm:text-lg font-extrabold tracking-tight text-white truncate font-brand group-hover:text-emerald-300 transition-colors"
+                className="text-sm sm:text-base lg:text-lg font-extrabold tracking-tight text-white truncate font-brand group-hover:text-emerald-300 transition-colors"
                 style={{
                   textShadow: isSageMist ? 'none' : `0 0 20px ${activeBrand.colors.accent.hex}33`,
                 }}
@@ -228,7 +228,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           {/* Desktop Navigation Links (Crawlable <a> tags for SEO) */}
           <nav
             aria-label="Main Navigation"
-            className={`hidden md:flex items-center gap-1 lg:gap-1.5 p-1 rounded-xl border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            className={`hidden md:flex items-center gap-0.5 lg:gap-1.5 p-1 rounded-xl border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shrink-0 ${
               showStickySurface
                 ? 'bg-stone-900/55 border-white/[0.06]'
                 : 'bg-transparent border-transparent'
@@ -245,7 +245,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     e.preventDefault();
                     navigateTo(link.id);
                   }}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer ${
+                  className={`px-2.5 lg:px-3 py-1.5 rounded-lg text-[11px] lg:text-xs font-mono whitespace-nowrap transition-all cursor-pointer ${
                     isActive
                       ? 'bg-emerald-500/15 text-emerald-300 font-bold border border-emerald-500/30 shadow-sm'
                       : 'text-stone-300 hover:text-white hover:bg-white/[0.05]'
@@ -258,18 +258,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </nav>
 
           {/* Header Action Buttons */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            {/* Insights Anchor Button (shown if on home) */}
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            {/* Insights Anchor Button (shown at lg+ when on home to prevent tablet header crowding) */}
             {currentPage === 'home' && (
               <button
                 onClick={scrollToInsights}
-                className="hidden sm:flex text-xs font-semibold text-stone-300 hover:text-white px-3 py-2 min-h-[38px] rounded-xl border border-white/10 hover:border-white/20 hover:bg-white/[0.03] transition-all items-center gap-1.5 cursor-pointer"
+                className="hidden lg:flex text-xs font-semibold text-stone-300 hover:text-white px-3 py-2 min-h-[38px] rounded-xl border border-white/10 hover:border-white/20 hover:bg-white/[0.03] transition-all items-center gap-1.5 cursor-pointer whitespace-nowrap"
               >
                 <Lightbulb className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                 <span>Insights</span>
               </button>
             )}
-
 
             {/* Tiny Theme Toggle Icon (Obsidian Dark <-> Soft Sage Mist) */}
             <ThemeToggle />
@@ -278,7 +277,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <button
               onClick={handlePrimaryAction}
               disabled={isLoggingIn}
-              className="px-3.5 sm:px-4 py-2 min-h-[38px] text-xs font-bold rounded-xl transition-all duration-300 hover:scale-[1.02] hover:brightness-105 active:scale-95 whitespace-nowrap flex items-center gap-1.5 sm:gap-2 shadow-modern-glow disabled:opacity-50 cursor-pointer"
+              className="px-3 sm:px-4 py-2 min-h-[36px] sm:min-h-[38px] text-xs font-bold rounded-xl transition-all duration-300 hover:scale-[1.02] hover:brightness-105 active:scale-95 whitespace-nowrap flex items-center gap-1.5 sm:gap-2 shadow-modern-glow disabled:opacity-50 cursor-pointer"
               style={ctaStyle}
             >
               {isAuthenticated ? (
@@ -800,14 +799,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <div
                 role="group"
                 aria-label="Teleprompter speech pacing selection"
-                className="grid grid-cols-3 sm:flex items-center gap-1 sm:gap-2 bg-stone-900 p-1 rounded-xl border border-white/10 w-full sm:w-auto shrink-0"
+                className="grid grid-cols-1 sm:grid-cols-3 md:flex items-center gap-1 sm:gap-1.5 bg-stone-900 p-1 rounded-xl border border-white/10 w-full md:w-auto shrink-0"
               >
                 {(['conversational', 'presentation', 'executive'] as const).map((mode) => (
                   <button
                     key={mode}
                     onClick={() => setSelectedPace(mode)}
                     aria-pressed={selectedPace === mode}
-                    className={`px-2.5 sm:px-3 py-2 min-h-[36px] rounded-lg text-[11px] sm:text-xs font-medium capitalize transition-all text-center truncate ${
+                    className={`px-3 py-2 min-h-[36px] rounded-lg text-xs font-medium capitalize transition-all text-center whitespace-nowrap cursor-pointer ${
                       selectedPace === mode
                         ? 'bg-emerald-500 text-black font-bold shadow'
                         : 'text-stone-400 hover:text-white'
@@ -1044,9 +1043,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* Clean Public Footer (Without Internal Infrastructure Jargon) */}
       <footer className="relative z-10 border-t border-white/[0.08] bg-stone-950/95 py-10 sm:py-14 px-4 sm:px-6 lg:px-8 text-xs text-stone-400 mt-16 sm:mt-24">
         <div className="max-w-7xl mx-auto space-y-10">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 lg:gap-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
             {/* Col 1: Brand & Slogan */}
-            <div className="space-y-4 md:col-span-2">
+            <div className="space-y-4 sm:col-span-2 lg:col-span-2">
               <div className="flex items-center gap-2.5">
                 <LogoMark brand={activeBrand} size="xs" layout="icon-only" isAnimated={false} />
                 <span className="font-extrabold text-base text-white font-brand">

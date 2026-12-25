@@ -457,7 +457,7 @@ export const VideoWatermarkStudio: React.FC<VideoWatermarkStudioProps> = ({ acti
                 </span>
               </label>
 
-              <div className="grid grid-cols-4 gap-2 text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                 {[
                   { id: 'transparent', label: 'Transparent' },
                   { id: 'obsidian', label: 'Obsidian' },
@@ -525,7 +525,7 @@ export const VideoWatermarkStudio: React.FC<VideoWatermarkStudioProps> = ({ acti
                 <label className="text-xs font-bold uppercase tracking-wider text-stone-300">
                   4. Badge Boundary Shape
                 </label>
-                <div className="grid grid-cols-3 gap-2 text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
                   {[
                     { id: 'rounded', label: 'Rounded 24px' },
                     { id: 'circle', label: 'Full Circle' },
@@ -829,10 +829,10 @@ export const VideoWatermarkStudio: React.FC<VideoWatermarkStudioProps> = ({ acti
               {/* Magnified Retina Specifier */}
               <div className="flex flex-col items-center gap-2">
                 <div
-                  className="w-[220px] h-[220px] relative overflow-hidden flex items-center justify-center p-3 rounded-2xl bg-stone-950/80 border border-white/10 shadow-badge-inset"
+                  className="w-[190px] h-[190px] sm:w-[220px] sm:h-[220px] max-w-full relative overflow-hidden flex items-center justify-center p-3 rounded-2xl bg-stone-950/80 border border-white/10 shadow-badge-inset"
                 >
                   <div
-                    className={`w-[190px] h-[190px] relative flex items-center justify-center ${
+                    className={`w-[164px] h-[164px] sm:w-[190px] sm:h-[190px] relative flex items-center justify-center ${
                       badgeShape === 'circle' ? 'rounded-full' : badgeShape === 'rounded' ? 'rounded-2xl' : 'rounded-none'
                     } ${
                       bgMode === 'transparent'
@@ -993,7 +993,7 @@ export const VideoWatermarkStudio: React.FC<VideoWatermarkStudioProps> = ({ acti
           </a>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
           <div className="bg-stone-950/80 p-4 rounded-2xl border border-white/[0.06] space-y-1.5">
             <span className="font-mono text-[10px] text-stone-500 uppercase">Step 01</span>
             <div className="text-white font-bold">Open Customization</div>

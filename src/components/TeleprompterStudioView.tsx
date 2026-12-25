@@ -1276,62 +1276,74 @@ export const TeleprompterStudioView: React.FC<TeleprompterStudioViewProps> = ({ 
           </div>
 
           {/* Quick Day Switcher & CEFR Level Filter */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-5">
-            <div className="flex items-center gap-2.5 overflow-x-auto pb-1 max-w-full">
-              <span className="text-xs font-semibold text-stone-400 whitespace-nowrap shrink-0">
-                Level Filter:
-              </span>
-              <div className="flex items-center gap-1.5 shrink-0">
-                <button
-                  onClick={() => setSelectedLevelFilter('all')}
-                  style={selectedLevelFilter === 'all' ? pillActiveStyle : {}}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                    selectedLevelFilter === 'all'
-                      ? 'shadow-modern-glow font-black'
-                      : 'bg-stone-800/80 text-stone-400 hover:text-white hover:bg-stone-700/80 border border-white/5'
-                  }`}
-                >
-                  All (120)
-                </button>
-                {CEFR_LEVELS.map((lvl) => {
-                  const isActive = selectedLevelFilter === lvl.code;
-                  return (
-                    <button
-                      key={lvl.code}
-                      onClick={() => {
-                        setSelectedLevelFilter(lvl.code);
-                        const firstOfLevel = allStories.find(
-                          (s) => (s.level || getLevelFromDay(s.day)).toUpperCase() === lvl.code
-                        );
-                        if (firstOfLevel) {
-                          setSelectedStory(firstOfLevel);
-                          setActiveParagraphIndex(0);
-                          setTimerSeconds(0);
-                          setIsTimerRunning(false);
-                          setIsAutoScrolling(false);
-                          setAudioURL(null);
-                        }
-                      }}
-                      style={isActive ? pillActiveStyle : {}}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                        isActive
-                          ? 'shadow-modern-glow font-black'
-                          : 'bg-stone-800/80 text-stone-400 hover:text-white hover:bg-stone-700/80 border border-white/5'
-                      }`}
-                      title={`${lvl.name} (${lvl.range})`}
-                    >
-                      {lvl.code}
-                    </button>
-                  );
-                })}
+          <div className="flex flex-col gap-3 pt-4 sm:pt-5">
+            {/* Row 1: Level Filter + Add Custom Day */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div className="flex items-center gap-2 overflow-x-auto pb-1 w-full min-w-0">
+                <span className="text-xs font-semibold text-stone-400 whitespace-nowrap shrink-0">
+                  Level Filter:
+                </span>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    onClick={() => setSelectedLevelFilter('all')}
+                    style={selectedLevelFilter === 'all' ? pillActiveStyle : {}}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                      selectedLevelFilter === 'all'
+                        ? 'shadow-modern-glow font-black'
+                        : 'bg-stone-800/80 text-stone-400 hover:text-white hover:bg-stone-700/80 border border-white/5'
+                    }`}
+                  >
+                    All (120)
+                  </button>
+                  {CEFR_LEVELS.map((lvl) => {
+                    const isActive = selectedLevelFilter === lvl.code;
+                    return (
+                      <button
+                        key={lvl.code}
+                        onClick={() => {
+                          setSelectedLevelFilter(lvl.code);
+                          const firstOfLevel = allStories.find(
+                            (s) => (s.level || getLevelFromDay(s.day)).toUpperCase() === lvl.code
+                          );
+                          if (firstOfLevel) {
+                            setSelectedStory(firstOfLevel);
+                            setActiveParagraphIndex(0);
+                            setTimerSeconds(0);
+                            setIsTimerRunning(false);
+                            setIsAutoScrolling(false);
+                            setAudioURL(null);
+                          }
+                        }}
+                        style={isActive ? pillActiveStyle : {}}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                          isActive
+                            ? 'shadow-modern-glow font-black'
+                            : 'bg-stone-800/80 text-stone-400 hover:text-white hover:bg-stone-700/80 border border-white/5'
+                        }`}
+                        title={`${lvl.name} (${lvl.range})`}
+                      >
+                        {lvl.code}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
-              <span className="text-stone-700 mx-1">|</span>
+              <button
+                onClick={handleOpenAddModal}
+                className="text-xs font-bold text-emerald-400 hover:text-emerald-300 hover:underline flex items-center gap-1 shrink-0 self-start sm:self-auto whitespace-nowrap"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>Add Custom Day</span>
+              </button>
+            </div>
 
+            {/* Row 2: Active Day Horizontal Track */}
+            <div className="flex items-center gap-2.5 w-full min-w-0">
               <span className="text-xs font-semibold text-stone-400 whitespace-nowrap shrink-0">
                 Active Day:
               </span>
-              <div className="flex items-center gap-2 overflow-x-auto max-w-xl py-0.5 scrollbar-thin">
+              <div className="flex items-center gap-2 overflow-x-auto w-full min-w-0 py-0.5 scrollbar-thin">
                 {filteredStories.map((s) => {
                   const isSelected = s.id === selectedStory.id;
                   return (
@@ -1367,14 +1379,6 @@ export const TeleprompterStudioView: React.FC<TeleprompterStudioViewProps> = ({ 
                 })}
               </div>
             </div>
-
-            <button
-              onClick={handleOpenAddModal}
-              className="text-xs font-bold text-emerald-400 hover:text-emerald-300 hover:underline flex items-center gap-1 shrink-0 self-end sm:self-auto"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              <span>Add Custom Day</span>
-            </button>
           </div>
         </section>
       )}
@@ -1406,7 +1410,7 @@ export const TeleprompterStudioView: React.FC<TeleprompterStudioViewProps> = ({ 
       {/* Main Studio Teleprompter Surface */}
       <div className="relative bg-[#060b09] border border-white/[0.08] rounded-2xl sm:rounded-3xl shadow-card-elevated overflow-hidden">
         {/* Stage Tabs Navigation */}
-        <div className="flex items-center justify-between border-b border-white/[0.08] bg-stone-950/80 px-4 sm:px-6 py-3 overflow-x-auto">
+        <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] bg-stone-950/80 px-3.5 sm:px-6 py-3 overflow-x-auto">
           <div className="flex items-center gap-1.5 sm:gap-2">
             {[
               { id: 'intro', label: '1. Voiceover Intro', icon: Radio },
@@ -1467,7 +1471,7 @@ export const TeleprompterStudioView: React.FC<TeleprompterStudioViewProps> = ({ 
             : `Hey everyone, welcome back to Speak in Progress! Today is Day ${selectedStory.day} of our spoken English journey. In this video, I'm working on ${selectedStory.focusSkill.toLowerCase()} through a real-world story about "${selectedStory.title}". Let's get right into it!`;
 
           return (
-            <div className="p-6 sm:p-10 space-y-6 max-w-4xl mx-auto">
+            <div className="p-4 sm:p-6 lg:p-10 space-y-6 max-w-4xl mx-auto">
               <div className="space-y-2 text-center">
                 <div className="flex items-center justify-center gap-2 text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest">
                   <span>Day {selectedStory.day}</span>
@@ -1685,7 +1689,7 @@ export const TeleprompterStudioView: React.FC<TeleprompterStudioViewProps> = ({ 
             STAGE 3: KEY EXPRESSIONS
             ========================================================= */}
         {currentStage === 'expressions' && (
-          <div className="p-6 sm:p-10 space-y-6 max-w-4xl mx-auto">
+          <div className="p-4 sm:p-6 lg:p-10 space-y-6 max-w-4xl mx-auto">
             <div className="space-y-1 text-center">
               <span className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest">
                 Step 3: Master 3 Conversational Expressions
@@ -1760,7 +1764,7 @@ export const TeleprompterStudioView: React.FC<TeleprompterStudioViewProps> = ({ 
             STAGE 4: UNSCRIPTED RETELLING
             ========================================================= */}
         {currentStage === 'retelling' && (
-          <div className="p-6 sm:p-10 space-y-6 max-w-4xl mx-auto">
+          <div className="p-4 sm:p-6 lg:p-10 space-y-6 max-w-4xl mx-auto">
             <div className="space-y-1 text-center">
               <span className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest">
                 Step 4: Speak from Memory (The Retelling Challenge)
@@ -1851,7 +1855,7 @@ export const TeleprompterStudioView: React.FC<TeleprompterStudioViewProps> = ({ 
             STAGE 5: PRIVATE LOG & REFLECTION
             ========================================================= */}
         {currentStage === 'log' && (
-          <div className="p-6 sm:p-10 space-y-6 max-w-4xl mx-auto">
+          <div className="p-4 sm:p-6 lg:p-10 space-y-6 max-w-4xl mx-auto">
             <div className="space-y-1 text-center">
               <span className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest">
                 Step 5: Private Creator Progress Reflection

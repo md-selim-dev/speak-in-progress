@@ -1248,7 +1248,7 @@ export const VideoIntroStudio: React.FC<VideoIntroStudioProps> = ({ activeBrand 
               </span>
             </div>
 
-            <div className="grid grid-cols-3 gap-2 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
               {[
                 { id: 'prominent', label: '200px Bold', desc: 'Balanced' },
                 { id: 'large', label: '230px Prominent', desc: 'Bigger (Default)' },
@@ -1289,7 +1289,7 @@ export const VideoIntroStudio: React.FC<VideoIntroStudioProps> = ({ activeBrand 
               </span>
             </div>
 
-            <div className="grid grid-cols-3 gap-2 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
               {[
                 { id: 'large', label: '76px Crisp', desc: 'Clean Balance' },
                 { id: 'cinematic', label: '88px Bold', desc: 'Recommended' },
@@ -1328,7 +1328,7 @@ export const VideoIntroStudio: React.FC<VideoIntroStudioProps> = ({ activeBrand 
               <span className="text-[10px] font-mono text-emerald-400 font-bold">{duration}s Active</span>
             </div>
 
-            <div className="grid grid-cols-3 gap-2 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
               {[
                 { sec: 3.0, label: '3.0 Seconds', desc: 'Fast & Punchy' },
                 { sec: 3.5, label: '3.5 Seconds', desc: 'Natural Sweet Spot' },

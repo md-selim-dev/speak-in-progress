@@ -759,7 +759,7 @@ export const BannerDesignStudio: React.FC<BannerDesignStudioProps> = ({ activeBr
               <label className="block text-xs font-semibold text-stone-300 uppercase">
                 Shadow Depth & Glassmorphism
               </label>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 {[
                   { id: 'subtle', label: 'Subtle Hairline' },
                   { id: 'studio', label: 'Layered Studio Depth' },

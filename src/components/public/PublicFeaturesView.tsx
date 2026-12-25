@@ -39,7 +39,7 @@ export const PublicFeaturesView: React.FC<PublicFeaturesViewProps> = ({
       {/* 4 Feature Deep-Dives */}
       <div className="space-y-8 sm:space-y-12">
         {/* Module 1: Teleprompter Studio */}
-        <article className="p-6 sm:p-10 rounded-3xl bg-stone-900/60 border border-white/[0.08] hover:border-emerald-500/30 transition-all space-y-6">
+        <article className="p-5 sm:p-8 lg:p-10 rounded-3xl bg-stone-900/60 border border-white/[0.08] hover:border-emerald-500/30 transition-all space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/5 pb-6">
             <div className="flex items-center gap-3.5">
               <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
@@ -83,7 +83,7 @@ export const PublicFeaturesView: React.FC<PublicFeaturesViewProps> = ({
         </article>
 
         {/* Module 2: Deliberate Fluency Methodology */}
-        <article className="p-6 sm:p-10 rounded-3xl bg-stone-900/60 border border-white/[0.08] hover:border-emerald-500/30 transition-all space-y-6">
+        <article className="p-5 sm:p-8 lg:p-10 rounded-3xl bg-stone-900/60 border border-white/[0.08] hover:border-emerald-500/30 transition-all space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/5 pb-6">
             <div className="flex items-center gap-3.5">
               <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
@@ -127,7 +127,7 @@ export const PublicFeaturesView: React.FC<PublicFeaturesViewProps> = ({
         </article>
 
         {/* Module 3: 16:9 Thumbnail Studio */}
-        <article className="p-6 sm:p-10 rounded-3xl bg-stone-900/60 border border-white/[0.08] hover:border-emerald-500/30 transition-all space-y-6">
+        <article className="p-5 sm:p-8 lg:p-10 rounded-3xl bg-stone-900/60 border border-white/[0.08] hover:border-emerald-500/30 transition-all space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/5 pb-6">
             <div className="flex items-center gap-3.5">
               <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
@@ -171,7 +171,7 @@ export const PublicFeaturesView: React.FC<PublicFeaturesViewProps> = ({
         </article>
 
         {/* Module 4: Video Intro & Banner Suite */}
-        <article className="p-6 sm:p-10 rounded-3xl bg-stone-900/60 border border-white/[0.08] hover:border-emerald-500/30 transition-all space-y-6">
+        <article className="p-5 sm:p-8 lg:p-10 rounded-3xl bg-stone-900/60 border border-white/[0.08] hover:border-emerald-500/30 transition-all space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/5 pb-6">
             <div className="flex items-center gap-3.5">
               <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
@@ -216,7 +216,7 @@ export const PublicFeaturesView: React.FC<PublicFeaturesViewProps> = ({
       </div>
 
       {/* Internal Navigation & Action Row */}
-      <section className="bg-gradient-to-b from-stone-900/60 to-stone-950 border border-white/10 rounded-3xl p-6 sm:p-10 text-center space-y-4">
+      <section className="bg-gradient-to-b from-stone-900/60 to-stone-950 border border-white/10 rounded-3xl p-5 sm:p-8 lg:p-10 text-center space-y-4">
         <h3 className="text-xl sm:text-2xl font-bold text-white font-brand">
           Ready to see how these modules connect together?
         </h3>

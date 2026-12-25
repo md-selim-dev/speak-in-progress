@@ -62,11 +62,11 @@ export const Header: React.FC<HeaderProps> = ({
             : 'border-white/[0.1] bg-stone-950/88'
         } ${isScrolled ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-1.5'}`}
       />
-      <div className="relative z-10 max-w-7xl mx-auto flex items-center justify-between gap-8 px-6 py-3.5">
-        {/* Zone 1: Brand Wordmark (Single text element in display face, no clutter) */}
+      <div className="relative z-10 max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4 lg:gap-6 px-3.5 sm:px-6 py-3 sm:py-3.5">
+        {/* Zone 1: Brand Wordmark */}
         <button
           onClick={() => setActiveTab('identity')}
-          className="group flex items-center gap-3 text-left transition-transform active:scale-95"
+          className="group flex items-center gap-2 sm:gap-3 text-left transition-transform active:scale-95 min-w-0 cursor-pointer"
         >
           <LogoMark
             brand={activeBrand}
@@ -74,9 +74,9 @@ export const Header: React.FC<HeaderProps> = ({
             layout="icon-only"
             isAnimated={true}
           />
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 min-w-0">
             <span
-              className="text-lg font-extrabold tracking-tight text-white transition-colors whitespace-nowrap font-brand"
+              className="text-sm sm:text-base lg:text-lg font-extrabold tracking-tight text-white transition-colors truncate font-brand"
               style={{
                 textShadow: isSageMist ? 'none' : `0 0 20px ${activeBrand.colors.accent.hex}33`,
               }}
@@ -84,40 +84,41 @@ export const Header: React.FC<HeaderProps> = ({
               Speak in Progress
             </span>
             <span
-              className="text-[10px] font-mono px-2 py-0.5 rounded-full border border-white/10 uppercase tracking-widest text-slate-400 bg-white/[0.03] shadow-badge-inset hidden sm:inline"
+              className="text-[10px] font-mono px-2 py-0.5 rounded-full border border-white/10 uppercase tracking-widest text-slate-400 bg-white/[0.03] shadow-badge-inset hidden xl:inline shrink-0"
             >
               STUDIO
             </span>
           </div>
         </button>
 
-        {/* Zone 2: 4-5 single-line navigation links with animated active state */}
-        <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-stone-400">
+        {/* Zone 2: Inline nav (lg+: compact labels on laptop, full labels on desktop xl+) */}
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-6 text-xs xl:text-sm font-medium text-stone-400 shrink-0">
           {[
-            { id: 'teleprompter', label: 'Teleprompter Studio' },
-            { id: 'identity', label: 'Brand Identity' },
-            { id: 'tone', label: 'Voice & Tone' },
-            { id: 'channel', label: 'Banner & Channel' },
-            { id: 'export', label: 'Export Kit' },
+            { id: 'teleprompter', short: 'Teleprompter', full: 'Teleprompter Studio' },
+            { id: 'identity', short: 'Identity', full: 'Brand Identity' },
+            { id: 'tone', short: 'Voice & Tone', full: 'Voice & Tone' },
+            { id: 'channel', short: 'Channel', full: 'Banner & Channel' },
+            { id: 'export', short: 'Export', full: 'Export Kit' },
           ].map((item) => {
             const isActive = activeTab === item.id;
             return (
               <button
                 key={item.id}
                 onClick={() => setActiveTab(item.id as any)}
-                className={`relative py-1 transition-all whitespace-nowrap shrink-0 ${
+                className={`relative py-1 transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                   isActive
                     ? 'text-white font-semibold'
                     : 'hover:text-stone-200 text-stone-400'
                 }`}
               >
-                <span>{item.label}</span>
+                <span className="xl:hidden">{item.short}</span>
+                <span className="hidden xl:inline">{item.full}</span>
                 {isActive && (
                   <span
                     className="absolute -bottom-3.5 left-0 right-0 h-[2px] rounded-full transition-all shadow-sm"
                     style={{
-                      backgroundColor: activeBrand.colors.accent.hex,
-                      boxShadow: `0 0 12px ${activeBrand.colors.accent.hex}`,
+                      backgroundColor: isSageMist ? '#0B805F' : activeBrand.colors.accent.hex,
+                      boxShadow: `0 0 12px ${isSageMist ? '#0B805F' : activeBrand.colors.accent.hex}`,
                     }}
                   />
                 )}
@@ -127,68 +128,74 @@ export const Header: React.FC<HeaderProps> = ({
         </nav>
 
         {/* Zone 3: Actions & Quick Record */}
-        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           {/* Tiny Theme Toggle Icon */}
           <ThemeToggle />
 
           <button
             onClick={onQuickRecord}
-            className="group relative px-4 py-2 text-xs font-bold rounded-xl transition-all duration-300 hover:scale-[1.03] hover:brightness-105 active:scale-95 whitespace-nowrap shrink-0 flex items-center gap-2 overflow-hidden shadow-modern-glow cursor-pointer"
+            className="group relative px-2.5 sm:px-4 py-2 text-xs font-bold rounded-xl transition-all duration-300 hover:scale-[1.03] hover:brightness-105 active:scale-95 whitespace-nowrap shrink-0 flex items-center gap-1.5 sm:gap-2 overflow-hidden shadow-modern-glow cursor-pointer"
             style={ctaStyle}
           >
             {/* Shimmer line animation */}
             <span className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/25 to-transparent -translate-x-full group-hover:translate-x-[300%] transition-transform duration-1000 ease-in-out pointer-events-none" />
 
-            <span className="relative flex h-2 w-2">
+            <span className="relative flex h-2 w-2 shrink-0">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-current opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-current" />
             </span>
-            <span className="relative font-extrabold">Record Screen</span>
+            <span className="relative font-extrabold sm:hidden">Record</span>
+            <span className="relative font-extrabold hidden sm:inline">Record Screen</span>
           </button>
-
 
           {/* Clean, quiet Sign Out action */}
           {onSignOut && (
             <button
               onClick={onSignOut}
-              className="px-3 py-2 text-xs font-semibold text-stone-400 hover:text-white bg-stone-900/90 hover:bg-stone-800 rounded-xl border border-white/10 transition-all flex items-center gap-1.5 cursor-pointer"
+              className="px-2.5 sm:px-3 py-2 text-xs font-semibold text-stone-400 hover:text-white bg-stone-900/90 hover:bg-stone-800 rounded-xl border border-white/10 transition-all flex items-center gap-1.5 cursor-pointer shrink-0"
               title="Sign Out"
+              aria-label="Sign Out"
             >
-              <LogOut className="w-3.5 h-3.5 text-stone-400" />
+              <LogOut className="w-3.5 h-3.5 text-stone-400 shrink-0" />
               <span className="hidden sm:inline">Sign Out</span>
             </button>
           )}
         </div>
       </div>
 
-      {/* Mobile nav strip */}
+      {/* Mobile & Tablet nav strip (shown below 1024px) */}
       <div
-        className={`relative z-10 md:hidden flex items-center justify-between border-t px-4 py-2 overflow-x-auto text-xs font-medium text-stone-400 gap-4 transition-[background-color,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`relative z-10 lg:hidden flex items-center sm:justify-center border-t px-3 sm:px-6 py-2 overflow-x-auto text-xs font-medium text-stone-400 gap-4 sm:gap-7 transition-[background-color,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isScrolled
-            ? 'border-white/[0.06] bg-stone-950/90'
-            : 'border-white/[0.04] bg-transparent'
+            ? 'border-white/[0.08] bg-stone-950/90 backdrop-blur-lg'
+            : 'border-white/[0.05] bg-transparent'
         }`}
       >
         {[
           { id: 'teleprompter', label: 'Teleprompter' },
           { id: 'identity', label: 'Identity' },
-          { id: 'tone', label: 'Tone' },
+          { id: 'tone', label: 'Voice & Tone' },
           { id: 'channel', label: 'Channel' },
-          { id: 'export', label: 'Export' },
-        ].map((item) => (
-          <button
-            key={item.id}
-            onClick={() => setActiveTab(item.id as any)}
-            className="whitespace-nowrap transition-colors"
-            style={
-              activeTab === item.id
-                ? { color: activeBrand.colors.accent.hex, fontWeight: 700 }
-                : {}
-            }
-          >
-            {item.label}
-          </button>
-        ))}
+          { id: 'export', label: 'Export Kit' },
+        ].map((item) => {
+          const isActive = activeTab === item.id;
+          return (
+            <button
+              key={item.id}
+              onClick={() => setActiveTab(item.id as any)}
+              className={`whitespace-nowrap shrink-0 py-1 px-2 rounded-lg transition-all cursor-pointer ${
+                isActive ? 'font-bold bg-emerald-500/10' : 'hover:text-white'
+              }`}
+              style={
+                isActive
+                  ? { color: isSageMist ? '#097154' : activeBrand.colors.accent.hex }
+                  : {}
+              }
+            >
+              {item.label}
+            </button>
+          );
+        })}
       </div>
     </header>
   );

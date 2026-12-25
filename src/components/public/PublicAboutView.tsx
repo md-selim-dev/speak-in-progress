@@ -100,29 +100,29 @@ export const PublicAboutView: React.FC<PublicAboutViewProps> = ({
             </div>
 
             <div className="pt-2 border-t border-white/5 space-y-3 text-xs text-stone-300">
-              <div className="flex justify-between items-center py-1 border-b border-white/5">
+              <div className="flex flex-wrap justify-between items-center gap-1.5 py-1 border-b border-white/5">
                 <span className="text-stone-400">YouTube Channel</span>
                 <a
                   href="https://www.youtube.com/@SpeakInProgress"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-red-400 hover:text-red-300 font-mono flex items-center gap-1.5 transition-colors"
+                  className="text-red-400 hover:text-red-300 font-mono flex items-center gap-1.5 transition-colors text-right"
                 >
-                  <Youtube className="w-3.5 h-3.5 text-red-500" />
+                  <Youtube className="w-3.5 h-3.5 text-red-500 shrink-0" />
                   <span>@SpeakInProgress</span>
                 </a>
               </div>
-              <div className="flex justify-between py-1 border-b border-white/5">
+              <div className="flex flex-wrap justify-between items-center gap-1.5 py-1 border-b border-white/5">
                 <span className="text-stone-400">Practice Modality</span>
-                <span className="font-mono text-stone-200">Faceless PC Screen Recording</span>
+                <span className="font-mono text-stone-200 text-right">Faceless PC Screen Recording</span>
               </div>
-              <div className="flex justify-between py-1 border-b border-white/5">
+              <div className="flex flex-wrap justify-between items-center gap-1.5 py-1 border-b border-white/5">
                 <span className="text-stone-400">Cadence Target</span>
-                <span className="font-mono text-stone-200">130–160 Words / Minute</span>
+                <span className="font-mono text-stone-200 text-right">130–160 Words / Minute</span>
               </div>
-              <div className="flex justify-between py-1">
+              <div className="flex flex-wrap justify-between items-center gap-1.5 py-1">
                 <span className="text-stone-400">Core Philosophy</span>
-                <span className="font-mono text-stone-200">Progress, not perfection</span>
+                <span className="font-mono text-stone-200 text-right">Progress, not perfection</span>
               </div>
             </div>
           </div>
@@ -141,7 +141,7 @@ export const PublicAboutView: React.FC<PublicAboutViewProps> = ({
       </section>
 
       {/* The 4 Principles of the Cognitive Cadence Method */}
-      <section className="p-6 sm:p-10 rounded-3xl bg-stone-900/60 border border-white/[0.08] space-y-6">
+      <section className="p-5 sm:p-8 lg:p-10 rounded-3xl bg-stone-900/60 border border-white/[0.08] space-y-6">
         <div>
           <span className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest">
             Methodology
@@ -187,7 +187,7 @@ export const PublicAboutView: React.FC<PublicAboutViewProps> = ({
       </section>
 
       {/* Bottom CTA */}
-      <section className="p-8 sm:p-12 rounded-3xl bg-stone-900/80 border border-white/10 text-center space-y-6">
+      <section className="p-5 sm:p-8 lg:p-12 rounded-3xl bg-stone-900/80 border border-white/10 text-center space-y-6">
         <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-brand">
           Learn How to Apply This Workflow
         </h2>

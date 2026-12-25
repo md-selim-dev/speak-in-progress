@@ -160,7 +160,7 @@ export const PublicHowItWorksView: React.FC<PublicHowItWorksViewProps> = ({
       </section>
 
       {/* Recommended Pacing Guide Table */}
-      <section className="p-6 sm:p-10 rounded-3xl bg-gradient-to-b from-stone-900/90 to-stone-950 border border-white/[0.08] space-y-6">
+      <section className="p-5 sm:p-8 lg:p-10 rounded-3xl bg-gradient-to-b from-stone-900/90 to-stone-950 border border-white/[0.08] space-y-6">
         <div className="max-w-2xl">
           <span className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest">
             Calibration Reference
@@ -214,7 +214,7 @@ export const PublicHowItWorksView: React.FC<PublicHowItWorksViewProps> = ({
       </section>
 
       {/* Bottom CTA & Interlinks */}
-      <section className="p-8 sm:p-12 rounded-3xl bg-emerald-950/20 border border-emerald-500/30 text-center space-y-6">
+      <section className="p-5 sm:p-8 lg:p-12 rounded-3xl bg-emerald-950/20 border border-emerald-500/30 text-center space-y-6">
         <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-brand">
           Ready to Practice Today’s 5-Step Session?
         </h2>

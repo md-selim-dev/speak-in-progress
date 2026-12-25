@@ -277,7 +277,7 @@ export const BrandIdentityView: React.FC<BrandIdentityViewProps> = ({
               <span className="text-[11px] font-mono uppercase text-stone-400 font-semibold">
                 Visual Palette:
               </span>
-              <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 bg-stone-950/90 p-1.5 rounded-2xl border border-white/10 shadow-card-elevated">
+              <div className="flex flex-wrap items-center gap-1.5 bg-stone-950/90 p-1.5 rounded-2xl border border-white/10 shadow-card-elevated">
               {BRAND_PRESETS.map((preset) => {
                 const isSelected = preset.id === activeBrand.id;
                 const editionLabel =
@@ -468,7 +468,7 @@ export const BrandIdentityView: React.FC<BrandIdentityViewProps> = ({
         {/* Logo Customizer Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
           {/* Main Visual Stage */}
-          <div className="lg:col-span-8 bg-stone-950/70 border border-white/[0.08] rounded-2xl sm:rounded-3xl p-6 sm:p-12 flex flex-col items-center justify-center min-h-[300px] sm:min-h-[380px] relative overflow-hidden shadow-card-elevated group">
+          <div className="lg:col-span-8 bg-stone-950/70 border border-white/[0.08] rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-12 flex flex-col items-center justify-center min-h-[260px] sm:min-h-[360px] relative overflow-hidden shadow-card-elevated group">
             <div
               className="absolute w-60 sm:w-80 h-60 sm:h-80 rounded-full blur-3xl opacity-20 pointer-events-none transition-all duration-500"
               style={{ backgroundColor: customAccent }}
@@ -504,14 +504,14 @@ export const BrandIdentityView: React.FC<BrandIdentityViewProps> = ({
                 />
                 <span>Layout Variant</span>
               </div>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                 {(['horizontal', 'stacked', 'icon-only'] as const).map((mode) => {
                   const isCur = logoPreviewMode === mode;
                   return (
                     <button
                       key={mode}
                       onClick={() => setLogoPreviewMode(mode)}
-                      className="px-2.5 py-2 text-xs font-semibold rounded-xl capitalize border transition-all duration-200 text-center"
+                      className="px-1.5 sm:px-2.5 py-2 text-[11px] sm:text-xs font-semibold rounded-xl capitalize border transition-all duration-200 text-center leading-tight"
                       style={
                         isCur
                           ? {
@@ -818,7 +818,7 @@ export const BrandIdentityView: React.FC<BrandIdentityViewProps> = ({
         </div>
         <button
           onClick={onNavigateToTeleprompter}
-          className="relative z-10 px-5 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm font-extrabold rounded-xl transition-all whitespace-nowrap self-start sm:self-center shadow-lg hover:scale-[1.02] active:scale-95"
+          className="relative z-10 w-full sm:w-auto px-5 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm font-extrabold rounded-xl transition-all whitespace-nowrap text-center self-stretch sm:self-center shadow-lg hover:scale-[1.02] active:scale-95"
           style={{
             backgroundColor: activeBrand.colors.accent.hex,
             color: activeBrand.colors.accent.textDark ? '#061210' : '#FFFFFF',
