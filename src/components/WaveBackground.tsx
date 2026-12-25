@@ -115,9 +115,9 @@ export const WaveBackground: React.FC<WaveBackgroundProps> = ({
     if (!ctx) return;
 
     const brandAccent = hexToRgb(accentHex);
-    const charcoal: RgbColor = { r: 15, g: 24, b: 23 };
-    const coolSlate: RgbColor = { r: 62, g: 92, b: 88 };
-    const pureSoftWhite: RgbColor = { r: 232, g: 244, b: 240 };
+    const charcoal: RgbColor = { r: 18, g: 46, b: 42 };
+    const coolSlate: RgbColor = { r: 78, g: 138, b: 126 };
+    const pureSoftWhite: RgbColor = { r: 232, g: 248, b: 243 };
 
     // Light Soft Sage Mist palette vs Obsidian dark palette
     const sageDeep: RgbColor = { r: 22, g: 82, b: 65 };
@@ -125,13 +125,19 @@ export const WaveBackground: React.FC<WaveBackgroundProps> = ({
     const sageAccent = mixRgb(sageDeep, { r: 11, g: 128, b: 95 }, 0.55);
     const sageHighlight: RgbColor = { r: 11, g: 128, b: 95 };
 
-    const deepShade = isLight ? mixRgb(sageDeep, brandAccent, 0.16) : mixRgb(charcoal, brandAccent, 0.28);
-    const mutedSage = isLight ? mixRgb(sageMid, brandAccent, 0.15) : mixRgb(coolSlate, brandAccent, 0.26);
-    const softHighlight = isLight ? sageHighlight : mixRgb(pureSoftWhite, brandAccent, 0.2);
+    const deepShade = isLight
+      ? mixRgb(sageDeep, brandAccent, 0.16)
+      : mixRgb(charcoal, brandAccent, 0.34);
+    const mutedSage = isLight
+      ? mixRgb(sageMid, brandAccent, 0.15)
+      : mixRgb(coolSlate, brandAccent, 0.32);
+    const softHighlight = isLight
+      ? sageHighlight
+      : mixRgb(pureSoftWhite, brandAccent, 0.38);
 
-    const scale = intensity === 'hero' ? 1 : 0.45;
-    const speedMult = intensity === 'hero' ? 1 : 0.62;
-    const stars = createStarField(intensity === 'hero' ? 105 : 60);
+    const scale = intensity === 'hero' ? 1 : isLight ? 0.45 : 0.62;
+    const speedMult = intensity === 'hero' ? 1 : 0.72;
+    const stars = createStarField(intensity === 'hero' ? 115 : 68);
 
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     let prefersReducedMotion = reducedMotionQuery.matches;
@@ -151,13 +157,15 @@ export const WaveBackground: React.FC<WaveBackgroundProps> = ({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    const drawStars = (t: number) => {
+    const drawStars = (t: number, isMobile: boolean) => {
+      const mobileStarBoost = !isLight && isMobile ? 1.25 : 1;
       for (let i = 0; i < stars.length; i++) {
         const s = stars[i];
         const x = (((s.nx + t * s.driftX) % 1) + 1) % 1 * width;
         const y = s.ny * height;
-        const twinkle = 0.62 + 0.38 * Math.sin(t * s.twinkleSpeed + s.phase);
-        const alpha = s.baseAlpha * twinkle * (intensity === 'hero' ? 1 : 0.58);
+        const twinkle = 0.58 + 0.42 * Math.sin(t * s.twinkleSpeed + s.phase);
+        const alpha =
+          s.baseAlpha * twinkle * (intensity === 'hero' ? 1 : 0.66) * (isLight ? 1 : 1.32) * mobileStarBoost;
 
         const col = isLight
           ? s.tint === 'accent'
@@ -171,17 +179,17 @@ export const WaveBackground: React.FC<WaveBackgroundProps> = ({
           ? softHighlight
           : pureSoftWhite;
 
-        const particleAlpha = isLight ? Math.min(0.68, alpha * 0.95) : alpha;
+        const particleAlpha = isLight ? Math.min(0.68, alpha * 0.95) : Math.min(0.92, alpha);
 
         ctx.beginPath();
-        ctx.arc(x, y, isLight ? s.radius * 1.15 : s.radius, 0, Math.PI * 2);
+        ctx.arc(x, y, isLight ? s.radius * 1.15 : s.radius * (isMobile ? 1.2 : 1.08), 0, Math.PI * 2);
         ctx.fillStyle = `rgba(${col.r}, ${col.g}, ${col.b}, ${particleAlpha})`;
         ctx.fill();
 
-        if (s.radius > 1.1) {
+        if (s.radius > 0.98) {
           ctx.beginPath();
-          ctx.arc(x, y, s.radius * 2.8, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${col.r}, ${col.g}, ${col.b}, ${particleAlpha * (isLight ? 0.2 : 0.16)})`;
+          ctx.arc(x, y, s.radius * (isLight ? 2.8 : 3.2), 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${col.r}, ${col.g}, ${col.b}, ${particleAlpha * (isLight ? 0.2 : 0.24)})`;
           ctx.fill();
         }
       }
@@ -199,36 +207,44 @@ export const WaveBackground: React.FC<WaveBackgroundProps> = ({
       primaryCol: RgbColor,
       secondaryCol: RgbColor,
       fillAlpha: number,
-      strokeAlpha: number
+      strokeAlpha: number,
+      isMobile: boolean
     ) => {
-      const steps = Math.max(90, Math.min(180, Math.floor(width / 9)));
+      const steps = Math.max(90, Math.min(180, Math.floor(width / 8)));
       const topPts: { x: number; y: number }[] = [];
       const botPts: { x: number; y: number }[] = [];
+      const effectiveDip = isMobile ? archDip * 0.42 : archDip;
+      const effectiveBoost = !isLight && isMobile ? 1.24 : 1;
 
       for (let i = 0; i <= steps; i++) {
         const nx = i / steps;
         const x = nx * width;
         const centerDist = (nx - 0.5) * 2;
-        const arch = (1 - centerDist * centerDist) * archDip;
-        const env = 0.25 + 0.75 * Math.pow(Math.sin(nx * Math.PI), 0.9);
+        const arch = (1 - centerDist * centerDist) * effectiveDip;
+        const envBase = isMobile && !isLight ? 0.58 : 0.28;
+        const env = envBase + (1 - envBase) * Math.pow(Math.sin(nx * Math.PI), 0.85);
 
         const wave =
           Math.sin(nx * Math.PI * 2 * freq + t * speed + phase) * 0.68 +
           Math.cos(nx * Math.PI * 2 * (freq * 1.55) - t * (speed * 0.65) + phase * 1.2) * 0.32;
 
         const y = baseY + arch + wave * amp * env;
-        const localThick = thickness * (0.35 + env * 0.65);
+        const localThick = thickness * (0.4 + env * 0.6);
 
         topPts.push({ x, y: y - localThick * 0.5 });
         botPts.push({ x, y: y + localThick * 0.5 });
       }
 
+      const stopIn = isMobile && !isLight ? 0.06 : 0.22;
+      const stopOut = isMobile && !isLight ? 0.94 : 0.78;
+      const edgeAlpha = isMobile && !isLight ? fillAlpha * 0.38 * scale : 0;
+
       const hGrad = ctx.createLinearGradient(0, 0, width, 0);
-      hGrad.addColorStop(0, `rgba(${primaryCol.r}, ${primaryCol.g}, ${primaryCol.b}, 0)`);
-      hGrad.addColorStop(0.24, `rgba(${primaryCol.r}, ${primaryCol.g}, ${primaryCol.b}, ${fillAlpha * scale})`);
-      hGrad.addColorStop(0.52, `rgba(${secondaryCol.r}, ${secondaryCol.g}, ${secondaryCol.b}, ${fillAlpha * 1.05 * scale})`);
-      hGrad.addColorStop(0.78, `rgba(${primaryCol.r}, ${primaryCol.g}, ${primaryCol.b}, ${fillAlpha * scale})`);
-      hGrad.addColorStop(1, `rgba(${primaryCol.r}, ${primaryCol.g}, ${primaryCol.b}, 0)`);
+      hGrad.addColorStop(0, `rgba(${primaryCol.r}, ${primaryCol.g}, ${primaryCol.b}, ${edgeAlpha})`);
+      hGrad.addColorStop(stopIn, `rgba(${primaryCol.r}, ${primaryCol.g}, ${primaryCol.b}, ${Math.min(0.42, fillAlpha * effectiveBoost * scale)})`);
+      hGrad.addColorStop(0.52, `rgba(${secondaryCol.r}, ${secondaryCol.g}, ${secondaryCol.b}, ${Math.min(0.46, fillAlpha * 1.12 * effectiveBoost * scale)})`);
+      hGrad.addColorStop(stopOut, `rgba(${primaryCol.r}, ${primaryCol.g}, ${primaryCol.b}, ${Math.min(0.42, fillAlpha * effectiveBoost * scale)})`);
+      hGrad.addColorStop(1, `rgba(${primaryCol.r}, ${primaryCol.g}, ${primaryCol.b}, ${edgeAlpha})`);
 
       ctx.beginPath();
       ctx.moveTo(topPts[0].x, topPts[0].y);
@@ -242,22 +258,35 @@ export const WaveBackground: React.FC<WaveBackgroundProps> = ({
       ctx.fillStyle = hGrad;
       ctx.fill();
 
+      const strokeEdgeAlpha = isMobile && !isLight ? strokeAlpha * 0.32 * scale : 0;
       const strokeGrad = ctx.createLinearGradient(0, 0, width, 0);
-      strokeGrad.addColorStop(0, `rgba(${softHighlight.r}, ${softHighlight.g}, ${softHighlight.b}, 0)`);
-      strokeGrad.addColorStop(0.25, `rgba(${primaryCol.r}, ${primaryCol.g}, ${primaryCol.b}, ${strokeAlpha * 0.72 * scale})`);
-      strokeGrad.addColorStop(0.52, `rgba(${softHighlight.r}, ${softHighlight.g}, ${softHighlight.b}, ${strokeAlpha * scale})`);
-      strokeGrad.addColorStop(0.78, `rgba(${secondaryCol.r}, ${secondaryCol.g}, ${secondaryCol.b}, ${strokeAlpha * 0.72 * scale})`);
-      strokeGrad.addColorStop(1, `rgba(${softHighlight.r}, ${softHighlight.g}, ${softHighlight.b}, 0)`);
+      strokeGrad.addColorStop(0, `rgba(${softHighlight.r}, ${softHighlight.g}, ${softHighlight.b}, ${strokeEdgeAlpha})`);
+      strokeGrad.addColorStop(stopIn, `rgba(${primaryCol.r}, ${primaryCol.g}, ${primaryCol.b}, ${Math.min(0.75, strokeAlpha * 0.78 * effectiveBoost * scale)})`);
+      strokeGrad.addColorStop(0.52, `rgba(${softHighlight.r}, ${softHighlight.g}, ${softHighlight.b}, ${Math.min(0.88, strokeAlpha * effectiveBoost * scale)})`);
+      strokeGrad.addColorStop(stopOut, `rgba(${secondaryCol.r}, ${secondaryCol.g}, ${secondaryCol.b}, ${Math.min(0.75, strokeAlpha * 0.78 * effectiveBoost * scale)})`);
+      strokeGrad.addColorStop(1, `rgba(${softHighlight.r}, ${softHighlight.g}, ${softHighlight.b}, ${strokeEdgeAlpha})`);
 
       ctx.beginPath();
       ctx.moveTo(topPts[0].x, topPts[0].y);
       for (let i = 1; i < topPts.length; i++) {
         ctx.lineTo(topPts[i].x, topPts[i].y);
       }
+
+      // Soft luminous glow pass beneath crisp crest filament in Obsidian mode
+      if (!isLight) {
+        const glowGrad = ctx.createLinearGradient(0, 0, width, 0);
+        glowGrad.addColorStop(0, `rgba(${brandAccent.r}, ${brandAccent.g}, ${brandAccent.b}, 0)`);
+        glowGrad.addColorStop(0.5, `rgba(${brandAccent.r}, ${brandAccent.g}, ${brandAccent.b}, ${Math.min(0.28, strokeAlpha * 0.42 * effectiveBoost * scale)})`);
+        glowGrad.addColorStop(1, `rgba(${brandAccent.r}, ${brandAccent.g}, ${brandAccent.b}, 0)`);
+        ctx.strokeStyle = glowGrad;
+        ctx.lineWidth = intensity === 'hero' ? (isMobile ? 5.5 : 4.5) : 3.2;
+        ctx.stroke();
+      }
+
       ctx.strokeStyle = strokeGrad;
       ctx.lineWidth = isLight
         ? intensity === 'hero' ? 1.55 : 1.15
-        : intensity === 'hero' ? 1.05 : 0.85;
+        : intensity === 'hero' ? (isMobile ? 1.75 : 1.45) : 1.1;
       ctx.stroke();
     };
 
@@ -271,10 +300,12 @@ export const WaveBackground: React.FC<WaveBackgroundProps> = ({
       topCol: RgbColor,
       midCol: RgbColor,
       fillAlphaTop: number,
-      strokeAlpha: number
+      strokeAlpha: number,
+      isMobile: boolean
     ) => {
-      const steps = Math.max(80, Math.min(180, Math.floor(width / 10)));
+      const steps = Math.max(80, Math.min(180, Math.floor(width / 9)));
       const pts: { x: number; y: number }[] = [];
+      const effectiveBoost = !isLight && isMobile ? 1.24 : 1;
 
       for (let i = 0; i <= steps; i++) {
         const nx = i / steps;
@@ -287,9 +318,9 @@ export const WaveBackground: React.FC<WaveBackgroundProps> = ({
       }
 
       const vGrad = ctx.createLinearGradient(0, baseY - amp * 1.4, 0, height);
-      vGrad.addColorStop(0, `rgba(${topCol.r}, ${topCol.g}, ${topCol.b}, ${fillAlphaTop * scale})`);
-      vGrad.addColorStop(0.5, `rgba(${midCol.r}, ${midCol.g}, ${midCol.b}, ${fillAlphaTop * 0.4 * scale})`);
-      vGrad.addColorStop(1, isLight ? 'rgba(238, 243, 240, 0)' : 'rgba(4, 9, 8, 0)');
+      vGrad.addColorStop(0, `rgba(${topCol.r}, ${topCol.g}, ${topCol.b}, ${Math.min(0.45, fillAlphaTop * effectiveBoost * scale)})`);
+      vGrad.addColorStop(0.55, `rgba(${midCol.r}, ${midCol.g}, ${midCol.b}, ${Math.min(0.24, fillAlphaTop * 0.48 * effectiveBoost * scale)})`);
+      vGrad.addColorStop(1, isLight ? 'rgba(238, 243, 240, 0)' : 'rgba(4, 9, 8, 0.08)');
 
       ctx.beginPath();
       ctx.moveTo(0, height);
@@ -301,20 +332,31 @@ export const WaveBackground: React.FC<WaveBackgroundProps> = ({
       ctx.fillStyle = vGrad;
       ctx.fill();
 
+      const stopIn = isMobile && !isLight ? 0.08 : 0.24;
+      const stopOut = isMobile && !isLight ? 0.92 : 0.76;
+      const edgeStroke = isMobile && !isLight ? strokeAlpha * 0.35 * scale : 0;
+
       const hStroke = ctx.createLinearGradient(0, 0, width, 0);
-      hStroke.addColorStop(0, `rgba(${topCol.r}, ${topCol.g}, ${topCol.b}, 0)`);
-      hStroke.addColorStop(0.28, `rgba(${topCol.r}, ${topCol.g}, ${topCol.b}, ${strokeAlpha * 0.75 * scale})`);
-      hStroke.addColorStop(0.5, `rgba(${softHighlight.r}, ${softHighlight.g}, ${softHighlight.b}, ${strokeAlpha * scale})`);
-      hStroke.addColorStop(0.72, `rgba(${midCol.r}, ${midCol.g}, ${midCol.b}, ${strokeAlpha * 0.75 * scale})`);
-      hStroke.addColorStop(1, `rgba(${midCol.r}, ${midCol.g}, ${midCol.b}, 0)`);
+      hStroke.addColorStop(0, `rgba(${topCol.r}, ${topCol.g}, ${topCol.b}, ${edgeStroke})`);
+      hStroke.addColorStop(stopIn, `rgba(${topCol.r}, ${topCol.g}, ${topCol.b}, ${Math.min(0.68, strokeAlpha * 0.8 * effectiveBoost * scale)})`);
+      hStroke.addColorStop(0.5, `rgba(${softHighlight.r}, ${softHighlight.g}, ${softHighlight.b}, ${Math.min(0.8, strokeAlpha * effectiveBoost * scale)})`);
+      hStroke.addColorStop(stopOut, `rgba(${midCol.r}, ${midCol.g}, ${midCol.b}, ${Math.min(0.68, strokeAlpha * 0.8 * effectiveBoost * scale)})`);
+      hStroke.addColorStop(1, `rgba(${midCol.r}, ${midCol.g}, ${midCol.b}, ${edgeStroke})`);
 
       ctx.beginPath();
       ctx.moveTo(pts[0].x, pts[0].y);
       for (let i = 1; i < pts.length; i++) {
         ctx.lineTo(pts[i].x, pts[i].y);
       }
+
+      if (!isLight) {
+        ctx.strokeStyle = `rgba(${brandAccent.r}, ${brandAccent.g}, ${brandAccent.b}, ${Math.min(0.22, strokeAlpha * 0.38 * effectiveBoost * scale)})`;
+        ctx.lineWidth = isMobile ? 4.5 : 3.5;
+        ctx.stroke();
+      }
+
       ctx.strokeStyle = hStroke;
-      ctx.lineWidth = 0.95;
+      ctx.lineWidth = isLight ? 0.95 : isMobile ? 1.5 : 1.25;
       ctx.stroke();
     };
 
@@ -327,22 +369,27 @@ export const WaveBackground: React.FC<WaveBackgroundProps> = ({
       phase: number,
       speed: number,
       col: RgbColor,
-      alpha: number
+      alpha: number,
+      isMobile: boolean
     ) => {
-      const steps = Math.max(80, Math.min(180, Math.floor(width / 10)));
+      const steps = Math.max(80, Math.min(180, Math.floor(width / 9)));
+      const effectiveDip = isMobile ? archDip * 0.42 : archDip;
+      const effectiveBoost = !isLight && isMobile ? 1.2 : 1;
+      const edgeAlpha = isMobile && !isLight ? alpha * 0.3 * scale : 0;
+
       const hGrad = ctx.createLinearGradient(0, 0, width, 0);
-      hGrad.addColorStop(0, `rgba(${col.r}, ${col.g}, ${col.b}, 0)`);
-      hGrad.addColorStop(0.22, `rgba(${col.r}, ${col.g}, ${col.b}, ${alpha * 0.7 * scale})`);
-      hGrad.addColorStop(0.5, `rgba(${softHighlight.r}, ${softHighlight.g}, ${softHighlight.b}, ${alpha * scale})`);
-      hGrad.addColorStop(0.78, `rgba(${col.r}, ${col.g}, ${col.b}, ${alpha * 0.7 * scale})`);
-      hGrad.addColorStop(1, `rgba(${col.r}, ${col.g}, ${col.b}, 0)`);
+      hGrad.addColorStop(0, `rgba(${col.r}, ${col.g}, ${col.b}, ${edgeAlpha})`);
+      hGrad.addColorStop(isMobile && !isLight ? 0.08 : 0.22, `rgba(${col.r}, ${col.g}, ${col.b}, ${Math.min(0.55, alpha * 0.78 * effectiveBoost * scale)})`);
+      hGrad.addColorStop(0.5, `rgba(${softHighlight.r}, ${softHighlight.g}, ${softHighlight.b}, ${Math.min(0.65, alpha * effectiveBoost * scale)})`);
+      hGrad.addColorStop(isMobile && !isLight ? 0.92 : 0.78, `rgba(${col.r}, ${col.g}, ${col.b}, ${Math.min(0.55, alpha * 0.78 * effectiveBoost * scale)})`);
+      hGrad.addColorStop(1, `rgba(${col.r}, ${col.g}, ${col.b}, ${edgeAlpha})`);
 
       ctx.beginPath();
       for (let i = 0; i <= steps; i++) {
         const nx = i / steps;
         const x = nx * width;
         const centerDist = (nx - 0.5) * 2;
-        const arch = (1 - centerDist * centerDist) * archDip;
+        const arch = (1 - centerDist * centerDist) * effectiveDip;
         const y =
           baseY +
           arch +
@@ -353,44 +400,45 @@ export const WaveBackground: React.FC<WaveBackgroundProps> = ({
         else ctx.lineTo(x, y);
       }
       ctx.strokeStyle = hGrad;
-      ctx.lineWidth = 0.75;
+      ctx.lineWidth = isLight ? 0.75 : isMobile ? 1.25 : 1.05;
       ctx.stroke();
     };
 
     const renderFrame = (timeSec: number) => {
+      const isMobile = width < 768;
       ctx.clearRect(0, 0, width, height);
 
       // 1. Crisp twinkling starfield tinted softly toward mint-silver & brand accent
-      drawStars(timeSec);
+      drawStars(timeSec, isMobile);
 
       // 2. Curved space-wave ribbons framing below the hero title
-      const midY = height * (intensity === 'hero' ? 0.42 : 0.4);
+      const midY = height * (intensity === 'hero' ? (isMobile && !isLight ? 0.34 : 0.42) : 0.4);
       if (isLight) {
-        drawSpaceRibbon(timeSec, midY, 128, 22, 1.05, 0.3, 0.28, 48, sageMid, sageDeep, 0.16, 0.34);
-        drawSpaceRibbon(timeSec, midY + 34, 144, 26, 1.32, 2.0, -0.22, 34, sageDeep, sageMid, 0.12, 0.28);
-        drawSpaceRibbon(timeSec, midY + 62, 114, 18, 1.58, 3.8, 0.34, 16, sageMid, sageAccent, 0.095, 0.36);
+        drawSpaceRibbon(timeSec, midY, 128, 22, 1.05, 0.3, 0.28, 48, sageMid, sageDeep, 0.16, 0.34, isMobile);
+        drawSpaceRibbon(timeSec, midY + 34, 144, 26, 1.32, 2.0, -0.22, 34, sageDeep, sageMid, 0.12, 0.28, isMobile);
+        drawSpaceRibbon(timeSec, midY + 62, 114, 18, 1.58, 3.8, 0.34, 16, sageMid, sageAccent, 0.095, 0.36, isMobile);
 
         // 3. Fine orbital contour threads adding airy botanical depth
-        drawOrbitContour(timeSec, height * 0.14, 175, 13, 0.9, 0.6, 0.16, sageMid, 0.3);
-        drawOrbitContour(timeSec, height * 0.57, 98, 18, 1.25, 2.4, -0.2, sageAccent, 0.26);
+        drawOrbitContour(timeSec, height * 0.14, 175, 13, 0.9, 0.6, 0.16, sageMid, 0.3, isMobile);
+        drawOrbitContour(timeSec, height * 0.57, 98, 18, 1.25, 2.4, -0.2, sageAccent, 0.26, isMobile);
 
         // 4. Rolling soft eucalyptus horizon waves along the bottom viewport
-        drawCosmicHorizon(timeSec, height * 0.68, 28, 0.85, 0.5, 0.22, sageMid, sageDeep, 0.18, 0.3);
-        drawCosmicHorizon(timeSec, height * 0.78, 30, 1.12, 2.2, -0.24, sageDeep, sageMid, 0.13, 0.28);
-        drawCosmicHorizon(timeSec, height * 0.87, 24, 1.38, 4.1, 0.28, sageMid, sageAccent, 0.1, 0.3);
+        drawCosmicHorizon(timeSec, height * 0.68, 28, 0.85, 0.5, 0.22, sageMid, sageDeep, 0.18, 0.3, isMobile);
+        drawCosmicHorizon(timeSec, height * 0.78, 30, 1.12, 2.2, -0.24, sageDeep, sageMid, 0.13, 0.28, isMobile);
+        drawCosmicHorizon(timeSec, height * 0.87, 24, 1.38, 4.1, 0.28, sageMid, sageAccent, 0.1, 0.3, isMobile);
       } else {
-        drawSpaceRibbon(timeSec, midY, 120, 18, 1.05, 0.3, 0.24, 34, deepShade, mutedSage, 0.08, 0.16);
-        drawSpaceRibbon(timeSec, midY + 28, 138, 22, 1.32, 2.0, -0.2, 24, mutedSage, deepShade, 0.055, 0.14);
-        drawSpaceRibbon(timeSec, midY + 52, 110, 15, 1.58, 3.8, 0.3, 10, mutedSage, brandAccent, 0.032, 0.18);
+        drawSpaceRibbon(timeSec, midY, 120, isMobile ? 24 : 22, 1.05, 0.3, 0.36, isMobile ? 56 : 50, deepShade, mutedSage, 0.2, 0.52, isMobile);
+        drawSpaceRibbon(timeSec, midY + (isMobile ? 34 : 32), 138, isMobile ? 28 : 26, 1.32, 2.0, -0.29, isMobile ? 42 : 36, mutedSage, deepShade, 0.145, 0.44, isMobile);
+        drawSpaceRibbon(timeSec, midY + (isMobile ? 64 : 60), 110, isMobile ? 20 : 18, 1.58, 3.8, 0.42, isMobile ? 22 : 18, mutedSage, brandAccent, 0.11, 0.58, isMobile);
 
         // 3. Fine orbital contour threads adding deep-space depth
-        drawOrbitContour(timeSec, height * 0.16, 175, 11, 0.9, 0.6, 0.14, mutedSage, 0.11);
-        drawOrbitContour(timeSec, height * 0.59, 95, 15, 1.25, 2.4, -0.18, brandAccent, 0.09);
+        drawOrbitContour(timeSec, height * (isMobile ? 0.15 : 0.16), 175, isMobile ? 14 : 13, 0.9, 0.6, 0.24, mutedSage, 0.32, isMobile);
+        drawOrbitContour(timeSec, height * (isMobile ? 0.52 : 0.56), 95, isMobile ? 18 : 17, 1.25, 2.4, -0.28, brandAccent, 0.3, isMobile);
 
-        // 4. Rolling obsidian-teal horizon waves along the bottom viewport
-        drawCosmicHorizon(timeSec, height * 0.73, 24, 0.85, 0.5, 0.18, deepShade, mutedSage, 0.1, 0.13);
-        drawCosmicHorizon(timeSec, height * 0.81, 28, 1.12, 2.2, -0.22, mutedSage, deepShade, 0.068, 0.14);
-        drawCosmicHorizon(timeSec, height * 0.89, 22, 1.38, 4.1, 0.26, mutedSage, brandAccent, 0.048, 0.15);
+        // 4. Rolling luminous obsidian-teal horizon waves along the bottom viewport
+        drawCosmicHorizon(timeSec, height * (isMobile ? 0.64 : 0.7), isMobile ? 26 : 28, 0.85, 0.5, 0.28, deepShade, mutedSage, 0.22, 0.38, isMobile);
+        drawCosmicHorizon(timeSec, height * (isMobile ? 0.75 : 0.79), isMobile ? 28 : 30, 1.12, 2.2, -0.31, mutedSage, deepShade, 0.16, 0.36, isMobile);
+        drawCosmicHorizon(timeSec, height * (isMobile ? 0.86 : 0.88), isMobile ? 22 : 24, 1.38, 4.1, 0.35, mutedSage, brandAccent, 0.12, 0.42, isMobile);
       }
     };
 
@@ -458,41 +506,41 @@ export const WaveBackground: React.FC<WaveBackgroundProps> = ({
       aria-hidden="true"
       className="fixed inset-0 z-0 pointer-events-none overflow-hidden select-none"
     >
-      {/* Subtle desaturated teal-slate side glows on wings */}
+      {/* Subtle luminous emerald-slate side glows (responsive so mobile stays rich & balanced) */}
       <div
-        className="absolute -top-28 -left-24 w-[52vw] max-w-[720px] h-[360px] rounded-full blur-[130px] transition-colors duration-1000"
+        className="absolute -top-24 -left-16 sm:-left-24 w-[78vw] sm:w-[56vw] max-w-[760px] h-[360px] rounded-full blur-[110px] sm:blur-[130px] transition-colors duration-1000"
         style={{
           backgroundColor: isLight ? '#7BB8A2' : accentHex,
           opacity: isLight
             ? intensity === 'hero' ? 0.38 : 0.22
-            : intensity === 'hero' ? 0.065 : 0.03,
+            : intensity === 'hero' ? 0.2 : 0.11,
         }}
       />
       <div
-        className="absolute -top-24 -right-24 w-[50vw] max-w-[700px] h-[350px] rounded-full blur-[130px]"
+        className="absolute -top-20 -right-16 sm:-right-24 w-[76vw] sm:w-[54vw] max-w-[740px] h-[350px] rounded-full blur-[110px] sm:blur-[130px]"
         style={{
-          backgroundColor: isLight ? '#A1CEBE' : '#2E5C55',
+          backgroundColor: isLight ? '#A1CEBE' : '#2E786A',
           opacity: isLight
             ? intensity === 'hero' ? 0.44 : 0.26
-            : intensity === 'hero' ? 0.12 : 0.05,
+            : intensity === 'hero' ? 0.26 : 0.14,
         }}
       />
 
-      {/* Quiet brand accent glow at the distant bottom horizon */}
+      {/* Luminous brand accent glow at the distant bottom horizon */}
       <div
-        className="absolute -bottom-32 left-1/2 -translate-x-1/2 w-[90vw] max-w-[1100px] h-[300px] rounded-full blur-[130px] transition-colors duration-1000"
+        className="absolute -bottom-28 left-1/2 -translate-x-1/2 w-[110vw] sm:w-[92vw] max-w-[1160px] h-[320px] rounded-full blur-[110px] sm:blur-[130px] transition-colors duration-1000"
         style={{
           backgroundColor: isLight ? '#76B59E' : accentHex,
           opacity: isLight
             ? intensity === 'hero' ? 0.42 : 0.24
-            : intensity === 'hero' ? 0.075 : 0.035,
+            : intensity === 'hero' ? 0.22 : 0.12,
         }}
       />
 
       {/* Animated brand-matched space waves & subtle starfield/mist */}
       <canvas ref={canvasRef} className="w-full h-full block" />
 
-      {/* Clean contrast pocket behind the hero headline so titles stay razor-sharp */}
+      {/* Gentle contrast pocket behind the hero headline without smothering the wave animation */}
       <div
         className="absolute inset-0"
         style={{
@@ -501,8 +549,8 @@ export const WaveBackground: React.FC<WaveBackgroundProps> = ({
               ? 'radial-gradient(ellipse 58% 30% at 50% 21%, rgba(238, 243, 240, 0.54) 0%, rgba(238, 243, 240, 0.14) 68%, transparent 100%)'
               : 'radial-gradient(ellipse 68% 36% at 50% 20%, rgba(238, 243, 240, 0.28) 0%, transparent 100%)'
             : intensity === 'hero'
-            ? 'radial-gradient(ellipse 68% 36% at 50% 24%, rgba(4, 9, 8, 0.78) 0%, rgba(4, 9, 8, 0.2) 65%, transparent 100%)'
-            : 'radial-gradient(ellipse 75% 45% at 50% 22%, rgba(4, 9, 8, 0.45) 0%, transparent 100%)',
+            ? 'radial-gradient(ellipse 56% 24% at 50% 20%, rgba(4, 9, 8, 0.36) 0%, rgba(4, 9, 8, 0.08) 65%, transparent 100%)'
+            : 'radial-gradient(ellipse 64% 30% at 50% 18%, rgba(4, 9, 8, 0.22) 0%, transparent 100%)',
         }}
       />
     </div>
