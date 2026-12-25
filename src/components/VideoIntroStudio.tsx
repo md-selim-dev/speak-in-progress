@@ -1100,7 +1100,7 @@ export const VideoIntroStudio: React.FC<VideoIntroStudioProps> = ({ activeBrand 
           </div>
 
           {/* 16:9 Video Canvas Display */}
-          <div className="relative w-full aspect-video rounded-2xl sm:rounded-3xl overflow-hidden border-4 border-emerald-500/50 shadow-2xl bg-black group select-none">
+          <div className="preserve-dark relative w-full aspect-video rounded-2xl sm:rounded-3xl overflow-hidden border-4 border-emerald-500/50 shadow-2xl bg-black group select-none">
             <canvas
               ref={canvasRef}
               width={1920}
@@ -1462,7 +1462,7 @@ export const VideoIntroStudio: React.FC<VideoIntroStudioProps> = ({ activeBrand 
             </div>
 
             {/* Native Video Element to prove full duration & audible sound */}
-            <div className="aspect-video w-full rounded-2xl overflow-hidden border-2 border-emerald-500/50 bg-black shadow-lg">
+            <div className="preserve-dark aspect-video w-full rounded-2xl overflow-hidden border-2 border-emerald-500/50 bg-black shadow-lg">
               <video
                 key={exportedVideoUrl}
                 src={exportedVideoUrl}

@@ -91,6 +91,22 @@
           }
         }
       });
+      // Apply saved theme early to avoid flash of wrong theme on reload
+      (function() {
+        try {
+          var savedTheme = window.localStorage.getItem('speak_in_progress_theme');
+          if (savedTheme === 'sage-mist') {
+            document.documentElement.setAttribute('data-theme', 'sage-mist');
+            document.documentElement.style.colorScheme = 'light';
+            var tc = document.querySelector('meta[name="theme-color"]');
+            if (tc) tc.setAttribute('content', '#E8F0EC');
+            var cs = document.querySelector('meta[name="color-scheme"]');
+            if (cs) cs.setAttribute('content', 'light');
+          } else {
+            document.documentElement.setAttribute('data-theme', 'obsidian');
+          }
+        } catch (e) {}
+      })();
       window.addEventListener('error', function(event) {
         var msg = (event && (event.message || (event.error && event.error.message))) || '';
         if (

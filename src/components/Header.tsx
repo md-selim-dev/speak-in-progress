@@ -6,6 +6,8 @@
 import React, { useState, useEffect } from 'react';
 import { BrandIdentity } from '../types';
 import { LogoMark } from './LogoMark';
+import { ThemeToggle } from './ThemeToggle';
+import { useTheme } from '../lib/theme';
 import { User } from 'firebase/auth';
 import { LogOut, Globe, UserCheck } from 'lucide-react';
 
@@ -26,7 +28,19 @@ export const Header: React.FC<HeaderProps> = ({
   currentUser,
   onSignOut,
 }) => {
+  const { isSageMist } = useTheme();
   const [isScrolled, setIsScrolled] = useState(false);
+
+  const ctaStyle: React.CSSProperties = isSageMist
+    ? {
+        backgroundImage: 'linear-gradient(135deg, #0D8C68 0%, #086349 100%)',
+        color: '#FFFFFF',
+        boxShadow: '0 8px 22px -6px rgba(11, 128, 95, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.24)',
+      }
+    : {
+        backgroundColor: activeBrand.colors.accent.hex,
+        color: activeBrand.colors.accent.textDark ? '#061210' : '#FFFFFF',
+      };
 
   useEffect(() => {
     const onScroll = () => {
@@ -42,9 +56,11 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Animated frosted glass surface (hidden at top, glides in smoothly on scroll) */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 border-b border-white/[0.1] bg-stone-950/88 backdrop-blur-xl shadow-card-elevated transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] ${
-          isScrolled ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-1.5'
-        }`}
+        className={`pointer-events-none absolute inset-0 border-b backdrop-blur-xl shadow-card-elevated transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] ${
+          isSageMist
+            ? 'border-[#10201B]/12 bg-[#E8F0EC]/86'
+            : 'border-white/[0.1] bg-stone-950/88'
+        } ${isScrolled ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-1.5'}`}
       />
       <div className="relative z-10 max-w-7xl mx-auto flex items-center justify-between gap-8 px-6 py-3.5">
         {/* Zone 1: Brand Wordmark (Single text element in display face, no clutter) */}
@@ -62,7 +78,7 @@ export const Header: React.FC<HeaderProps> = ({
             <span
               className="text-lg font-extrabold tracking-tight text-white transition-colors whitespace-nowrap font-brand"
               style={{
-                textShadow: `0 0 20px ${activeBrand.colors.accent.hex}33`,
+                textShadow: isSageMist ? 'none' : `0 0 20px ${activeBrand.colors.accent.hex}33`,
               }}
             >
               Speak in Progress
@@ -111,14 +127,14 @@ export const Header: React.FC<HeaderProps> = ({
         </nav>
 
         {/* Zone 3: Actions & Quick Record */}
-        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          {/* Tiny Theme Toggle Icon */}
+          <ThemeToggle />
+
           <button
             onClick={onQuickRecord}
-            className="group relative px-4 py-2 text-xs font-bold text-white rounded-xl transition-all duration-300 hover:scale-[1.03] active:scale-95 whitespace-nowrap shrink-0 flex items-center gap-2 overflow-hidden shadow-modern-glow"
-            style={{
-              backgroundColor: activeBrand.colors.accent.hex,
-              color: activeBrand.colors.accent.textDark ? '#061210' : '#FFFFFF',
-            }}
+            className="group relative px-4 py-2 text-xs font-bold rounded-xl transition-all duration-300 hover:scale-[1.03] hover:brightness-105 active:scale-95 whitespace-nowrap shrink-0 flex items-center gap-2 overflow-hidden shadow-modern-glow cursor-pointer"
+            style={ctaStyle}
           >
             {/* Shimmer line animation */}
             <span className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/25 to-transparent -translate-x-full group-hover:translate-x-[300%] transition-transform duration-1000 ease-in-out pointer-events-none" />

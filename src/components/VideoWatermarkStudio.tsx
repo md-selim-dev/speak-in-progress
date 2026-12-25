@@ -649,9 +649,9 @@ export const VideoWatermarkStudio: React.FC<VideoWatermarkStudioProps> = ({ acti
                     bgMode === 'transparent'
                       ? 'bg-[radial-gradient(#ffffff15_1px,transparent_1px)] [background-size:10px_10px] border border-white/15'
                       : bgMode === 'obsidian'
-                      ? 'bg-[#061210] border'
+                      ? 'preserve-dark bg-[#061210] border'
                       : bgMode === 'charcoal'
-                      ? 'bg-[#18181B] border'
+                      ? 'preserve-dark bg-[#18181B] border'
                       : 'bg-white border'
                   }`}
                   style={{
@@ -838,9 +838,9 @@ export const VideoWatermarkStudio: React.FC<VideoWatermarkStudioProps> = ({ acti
                       bgMode === 'transparent'
                         ? 'bg-[radial-gradient(#ffffff20_1px,transparent_1px)] [background-size:12px_12px]'
                         : bgMode === 'obsidian'
-                        ? 'bg-[#061210]'
+                        ? 'preserve-dark bg-[#061210]'
                         : bgMode === 'charcoal'
-                        ? 'bg-[#18181B]'
+                        ? 'preserve-dark bg-[#18181B]'
                         : 'bg-white'
                     }`}
                   >
@@ -926,9 +926,9 @@ export const VideoWatermarkStudio: React.FC<VideoWatermarkStudioProps> = ({ acti
                     bgMode === 'transparent'
                       ? ''
                       : bgMode === 'obsidian'
-                      ? 'bg-[#061210] border border-emerald-500/40 shadow-lg'
+                      ? 'preserve-dark bg-[#061210] border border-emerald-500/40 shadow-lg'
                       : bgMode === 'charcoal'
-                      ? 'bg-[#18181B] border border-white/20 shadow-lg'
+                      ? 'preserve-dark bg-[#18181B] border border-white/20 shadow-lg'
                       : 'bg-white border border-stone-300 shadow-lg'
                   }`}
                   style={{

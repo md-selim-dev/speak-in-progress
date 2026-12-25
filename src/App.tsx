@@ -13,6 +13,7 @@ import { isAuthorizedOwner } from './lib/authConfig';
 import { LogoMark } from './components/LogoMark';
 import { WaveBackground } from './components/WaveBackground';
 import { updatePageSEO } from './lib/seoHelper';
+import { useTheme } from './lib/theme';
 
 // Lazy-load private studio modules so public SEO pages never bundle or expose workspace code
 const Header = lazy(() =>
@@ -35,6 +36,7 @@ const ExportKitView = lazy(() =>
 );
 
 export default function App() {
+  const { theme, isSageMist } = useTheme();
   const [activeBrand, setActiveBrand] = useState<BrandIdentity>(() => {
     try {
       const saved = localStorage.getItem('speak_in_progress_brand_v4');
@@ -221,11 +223,13 @@ export default function App() {
   // --- Authorized Owner Studio Workspace ---
   return (
     <div
-      className="min-h-screen flex flex-col text-stone-100 transition-colors duration-700 relative isolate overflow-x-clip selection:bg-emerald-400/25 selection:text-emerald-200"
-      style={{ backgroundColor: activeBrand.colors.primary.hex }}
+      className="min-h-screen flex flex-col text-stone-100 transition-colors duration-500 relative isolate overflow-x-clip selection:bg-emerald-400/25 selection:text-emerald-200"
+      style={{
+        backgroundColor: isSageMist ? '#E8F0EC' : activeBrand.colors.primary.hex,
+      }}
     >
       {/* Subtle ambient acoustic wave background for studio focus */}
-      <WaveBackground accentHex={activeBrand.colors.accent.hex} intensity="subtle" />
+      <WaveBackground accentHex={activeBrand.colors.accent.hex} intensity="subtle" theme={theme} />
 
       <Suspense
         fallback={

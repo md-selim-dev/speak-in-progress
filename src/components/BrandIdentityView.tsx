@@ -6,6 +6,8 @@
 import React, { useState } from 'react';
 import { BrandIdentity } from '../types';
 import { LogoMark } from './LogoMark';
+import { ThemeToggle } from './ThemeToggle';
+import { useTheme } from '../lib/theme';
 import { BRAND_PRESETS } from '../data/brandPresets';
 import {
   Copy,
@@ -29,6 +31,7 @@ export const BrandIdentityView: React.FC<BrandIdentityViewProps> = ({
   setActiveBrand,
   onNavigateToTeleprompter,
 }) => {
+  const { isSageMist } = useTheme();
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
   const [copiedHandle, setCopiedHandle] = useState<string | null>(null);
   const [customAccent, setCustomAccent] = useState<string>(activeBrand.colors.accent.hex);
@@ -262,11 +265,19 @@ export const BrandIdentityView: React.FC<BrandIdentityViewProps> = ({
           </div>
 
           {/* Theme Edition Switcher */}
-          <div className="flex flex-col gap-2 self-start lg:self-center w-full sm:w-auto">
-            <span className="text-[11px] font-mono uppercase text-stone-400 font-semibold">
-              Visual Palette:
-            </span>
-            <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 bg-stone-950/90 p-1.5 rounded-2xl border border-white/10 shadow-card-elevated">
+          <div className="flex flex-col gap-3 self-start lg:self-center w-full sm:w-auto">
+            <div className="flex flex-col gap-1.5">
+              <span className="text-[11px] font-mono uppercase text-stone-400 font-semibold">
+                Studio Theme:
+              </span>
+              <ThemeToggle variant="segmented" />
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <span className="text-[11px] font-mono uppercase text-stone-400 font-semibold">
+                Visual Palette:
+              </span>
+              <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 bg-stone-950/90 p-1.5 rounded-2xl border border-white/10 shadow-card-elevated">
               {BRAND_PRESETS.map((preset) => {
                 const isSelected = preset.id === activeBrand.id;
                 const editionLabel =
@@ -301,6 +312,7 @@ export const BrandIdentityView: React.FC<BrandIdentityViewProps> = ({
                   </button>
                 );
               })}
+              </div>
             </div>
           </div>
         </div>
@@ -325,18 +337,18 @@ export const BrandIdentityView: React.FC<BrandIdentityViewProps> = ({
                 <div className="flex items-end gap-1 h-6 sm:h-7">
                   <div
                     className="w-1.5 rounded-full animate-wave-bar-1"
-                    style={{ backgroundColor: activeBrand.colors.accent.hex }}
+                    style={{ backgroundColor: isSageMist ? '#0B805F' : activeBrand.colors.accent.hex }}
                   />
-                  <div className="w-1.5 rounded-full bg-white animate-wave-bar-2" />
+                  <div className={`w-1.5 rounded-full animate-wave-bar-2 ${isSageMist ? 'bg-[#0F1F1A]' : 'bg-white'}`} />
                   <div
                     className="w-1.5 rounded-full animate-wave-bar-3"
-                    style={{ backgroundColor: activeBrand.colors.accent.hex }}
+                    style={{ backgroundColor: isSageMist ? '#0B805F' : activeBrand.colors.accent.hex }}
                   />
                   <div
                     className="w-1.5 rounded-full animate-wave-bar-4"
                     style={{ backgroundColor: activeBrand.colors.secondary.hex }}
                   />
-                  <div className="w-1.5 rounded-full bg-white animate-wave-bar-5" />
+                  <div className={`w-1.5 rounded-full animate-wave-bar-5 ${isSageMist ? 'bg-[#0F1F1A]' : 'bg-white'}`} />
                 </div>
                 <div className="text-xs">
                   <span className="font-bold text-white block">Active Spoken Cadence</span>
@@ -345,7 +357,7 @@ export const BrandIdentityView: React.FC<BrandIdentityViewProps> = ({
               </div>
               <div
                 className="text-[11px] sm:text-xs font-mono font-bold hidden sm:block"
-                style={{ color: activeBrand.colors.accent.hex }}
+                style={{ color: isSageMist ? '#097154' : activeBrand.colors.accent.hex }}
               >
                 PROGRESS &gt; PERFECTION
               </div>

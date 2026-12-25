@@ -7,6 +7,8 @@ import React, { useState, useEffect } from 'react';
 import { BrandIdentity } from '../types';
 import { LogoMark } from './LogoMark';
 import { WaveBackground } from './WaveBackground';
+import { ThemeToggle } from './ThemeToggle';
+import { useTheme } from '../lib/theme';
 import {
   Radio,
   BookOpen,
@@ -82,8 +84,19 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   const [currentPage, setCurrentPage] = useState<PageRouteId>(() => {
     return typeof window !== 'undefined' ? getPageFromPath(window.location.pathname) : 'home';
   });
+  const { theme, isSageMist } = useTheme();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
+  const ctaStyle: React.CSSProperties = isSageMist
+    ? {
+        backgroundImage: 'linear-gradient(135deg, #0D8C68 0%, #086349 100%)',
+        color: '#FFFFFF',
+        boxShadow: '0 8px 24px -6px rgba(11, 128, 95, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.24)',
+      }
+    : {
+        backgroundColor: activeBrand.colors.accent.hex,
+        color: activeBrand.colors.accent.textDark ? '#061210' : '#FFFFFF',
+      };
 
   useEffect(() => {
     const onScroll = () => {
@@ -171,14 +184,18 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   return (
     <div className="min-h-screen bg-[#040908] text-stone-100 flex flex-col selection:bg-emerald-400/25 selection:text-emerald-200 relative isolate overflow-x-clip">
       {/* Aesthetic animated brand-matched space wave background */}
-      <WaveBackground accentHex={activeBrand.colors.accent.hex} intensity="hero" />
+      <WaveBackground accentHex={activeBrand.colors.accent.hex} intensity="hero" theme={theme} />
 
       {/* Top Public Sticky Header — seamless over hero at top, softly glides in frosted backing on scroll */}
       <header className="sticky top-0 z-40 w-full">
         {/* Animated frosted glass surface (hidden at top, glides in smoothly on scroll) */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 border-b border-white/[0.09] bg-[#040908]/82 backdrop-blur-xl shadow-[0_14px_40px_-14px_rgba(0,0,0,0.8)] transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] ${
+          className={`pointer-events-none absolute inset-0 border-b backdrop-blur-xl transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] ${
+            isSageMist
+              ? 'border-[#10201B]/12 bg-[#E8F0EC]/84 shadow-[0_12px_32px_-12px_rgba(16,32,27,0.16)]'
+              : 'border-white/[0.09] bg-[#040908]/82 shadow-[0_14px_40px_-14px_rgba(0,0,0,0.8)]'
+          } ${
             showStickySurface
               ? 'opacity-100 translate-y-0'
               : 'opacity-0 -translate-y-1.5'
@@ -199,7 +216,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <div className="flex items-center gap-2 min-w-0">
               <span
                 className="text-base sm:text-lg font-extrabold tracking-tight text-white truncate font-brand group-hover:text-emerald-300 transition-colors"
-                style={{ textShadow: `0 0 20px ${activeBrand.colors.accent.hex}33` }}
+                style={{
+                  textShadow: isSageMist ? 'none' : `0 0 20px ${activeBrand.colors.accent.hex}33`,
+                }}
               >
                 Speak in Progress
               </span>
@@ -252,15 +271,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             )}
 
 
+            {/* Tiny Theme Toggle Icon (Obsidian Dark <-> Soft Sage Mist) */}
+            <ThemeToggle />
+
             {/* Primary Action Button: 'Enter Studio' once authenticated, or 'Sign In' */}
             <button
               onClick={handlePrimaryAction}
               disabled={isLoggingIn}
-              className="px-3.5 sm:px-4 py-2 min-h-[38px] text-xs font-bold rounded-xl transition-all duration-300 hover:scale-[1.02] active:scale-95 whitespace-nowrap flex items-center gap-1.5 sm:gap-2 shadow-modern-glow disabled:opacity-50 cursor-pointer"
-              style={{
-                backgroundColor: activeBrand.colors.accent.hex,
-                color: activeBrand.colors.accent.textDark ? '#061210' : '#FFFFFF',
-              }}
+              className="px-3.5 sm:px-4 py-2 min-h-[38px] text-xs font-bold rounded-xl transition-all duration-300 hover:scale-[1.02] hover:brightness-105 active:scale-95 whitespace-nowrap flex items-center gap-1.5 sm:gap-2 shadow-modern-glow disabled:opacity-50 cursor-pointer"
+              style={ctaStyle}
             >
               {isAuthenticated ? (
                 <>
@@ -414,14 +433,20 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <h1
             itemProp="name"
             className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight font-brand leading-[1.18] sm:leading-[1.15]"
-            style={{ textShadow: '0 4px 28px rgba(0, 0, 0, 0.65)' }}
+            style={{
+              textShadow: isSageMist ? 'none' : '0 4px 28px rgba(0, 0, 0, 0.65)',
+            }}
           >
             Documenting Real English Fluency,{' '}
             <span
               className="bg-clip-text text-transparent bg-gradient-to-r"
               style={{
-                backgroundImage: `linear-gradient(to right, #FFFFFF 0%, #D1FAE5 42%, ${activeBrand.colors.accent.hex} 100%)`,
-                filter: 'drop-shadow(0 2px 16px rgba(16, 185, 129, 0.22))',
+                backgroundImage: isSageMist
+                  ? 'linear-gradient(to right, #10201B 0%, #0F5944 48%, #0B805F 100%)'
+                  : `linear-gradient(to right, #FFFFFF 0%, #D1FAE5 42%, ${activeBrand.colors.accent.hex} 100%)`,
+                filter: isSageMist
+                  ? 'none'
+                  : 'drop-shadow(0 2px 16px rgba(16, 185, 129, 0.22))',
               }}
             >
               One Authentic Day at a Time.
@@ -441,11 +466,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               onClick={handlePrimaryAction}
               disabled={isLoggingIn}
               aria-label={isAuthenticated ? 'Enter creator studio' : 'Sign in to studio'}
-              className="w-full sm:w-auto px-7 py-3.5 min-h-[46px] text-sm font-black rounded-xl transition-all hover:scale-[1.02] active:scale-95 shadow-modern-glow flex items-center justify-center gap-2.5"
-              style={{
-                backgroundColor: activeBrand.colors.accent.hex,
-                color: activeBrand.colors.accent.textDark ? '#061210' : '#FFFFFF',
-              }}
+              className="w-full sm:w-auto px-7 py-3.5 min-h-[46px] text-sm font-black rounded-xl transition-all hover:scale-[1.02] hover:brightness-105 active:scale-95 shadow-modern-glow flex items-center justify-center gap-2.5 cursor-pointer"
+              style={ctaStyle}
             >
               {isAuthenticated ? (
                 <>
@@ -464,7 +486,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <button
               onClick={scrollToInsights}
               aria-label="View methodology insights and speech research"
-              className="w-full sm:w-auto px-6 py-3.5 min-h-[46px] text-sm font-bold rounded-xl text-stone-200 bg-stone-900/80 hover:bg-stone-800 border border-white/10 hover:border-white/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className={`w-full sm:w-auto px-6 py-3.5 min-h-[46px] text-sm font-bold rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                isSageMist
+                  ? 'text-[#10201B] bg-[#FBFEFD]/92 hover:bg-white border border-[#10201B]/14 hover:border-[#0B805F]/40 shadow-[0_4px_14px_-4px_rgba(16,32,27,0.12)]'
+                  : 'text-stone-200 bg-stone-900/80 hover:bg-stone-800 border border-white/10 hover:border-white/20'
+              }`}
             >
               <Lightbulb className="w-4 h-4 text-emerald-400 shrink-0" />
               <span>Methodology Insights</span>
@@ -475,11 +501,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visit Speak in Progress YouTube Channel (@SpeakInProgress)"
-              className="w-full sm:w-auto px-5 py-3.5 min-h-[46px] text-sm font-bold rounded-xl text-stone-200 bg-red-600/10 hover:bg-red-600/20 border border-red-500/30 hover:border-red-500/50 transition-all flex items-center justify-center gap-2 group cursor-pointer"
+              className={`w-full sm:w-auto px-5 py-3.5 min-h-[46px] text-sm font-bold rounded-xl transition-all flex items-center justify-center gap-2 group cursor-pointer ${
+                isSageMist
+                  ? 'text-[#9F1239] bg-[#FFF8F8]/92 hover:bg-white border border-[#DC2626]/28 hover:border-[#DC2626]/55 shadow-[0_4px_14px_-4px_rgba(220,38,38,0.14)]'
+                  : 'text-stone-200 bg-red-600/10 hover:bg-red-600/20 border border-red-500/30 hover:border-red-500/50'
+              }`}
             >
               <Youtube className="w-4 h-4 text-red-500 group-hover:scale-110 transition-transform shrink-0" />
               <span>Watch on YouTube</span>
-              <ExternalLink className="w-3.5 h-3.5 text-stone-400 group-hover:text-white" />
+              <ExternalLink className={`w-3.5 h-3.5 ${isSageMist ? 'text-[#9F1239]/70 group-hover:text-[#9F1239]' : 'text-stone-400 group-hover:text-white'}`} />
             </a>
           </div>
 
@@ -965,7 +995,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
           {/* Prominent Logo Container */}
           <div className="flex justify-center relative z-10">
-            <div className="p-3.5 sm:p-4 rounded-3xl bg-stone-950/80 border border-white/10 shadow-2xl inline-flex items-center justify-center transition-transform hover:scale-105 duration-300">
+            <div
+              className={`p-3.5 sm:p-4 rounded-3xl inline-flex items-center justify-center transition-transform hover:scale-105 duration-300 ${
+                isSageMist
+                  ? 'bg-[#FBFEFD] border border-[#0B805F]/20 shadow-[0_14px_32px_-12px_rgba(11,128,95,0.28)]'
+                  : 'bg-stone-950/80 border border-white/10 shadow-2xl'
+              }`}
+            >
               <LogoMark brand={activeBrand} size="lg" layout="icon-only" isAnimated={true} />
             </div>
           </div>
@@ -984,11 +1020,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <button
               onClick={handlePrimaryAction}
               disabled={isLoggingIn}
-              className="w-full sm:w-auto px-8 py-3.5 min-h-[46px] text-sm font-black rounded-xl transition-all hover:scale-[1.02] active:scale-95 shadow-modern-glow inline-flex items-center justify-center gap-2 cursor-pointer"
-              style={{
-                backgroundColor: activeBrand.colors.accent.hex,
-                color: activeBrand.colors.accent.textDark ? '#061210' : '#FFFFFF',
-              }}
+              className="w-full sm:w-auto px-8 py-3.5 min-h-[46px] text-sm font-black rounded-xl transition-all hover:scale-[1.02] hover:brightness-105 active:scale-95 shadow-modern-glow inline-flex items-center justify-center gap-2 cursor-pointer"
+              style={ctaStyle}
             >
               {isAuthenticated ? (
                 <>

@@ -7,6 +7,8 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { BrandIdentity, PracticeStory, ReflectionEntry, ExpressionItem } from '../types';
 import { SAMPLE_STORIES } from '../data/sampleStories';
 import { LogoMark } from './LogoMark';
+import { ThemeToggle } from './ThemeToggle';
+import { useTheme } from '../lib/theme';
 import { User } from 'firebase/auth';
 import {
   signInWithGoogle,
@@ -78,6 +80,29 @@ interface TeleprompterStudioViewProps {
 }
 
 export const TeleprompterStudioView: React.FC<TeleprompterStudioViewProps> = ({ activeBrand }) => {
+  const { isSageMist } = useTheme();
+  const accentText = isSageMist ? '#097154' : activeBrand.colors.accent.hex;
+  const ctaStyle: React.CSSProperties = isSageMist
+    ? {
+        backgroundImage: 'linear-gradient(135deg, #0D8C68 0%, #086349 100%)',
+        color: '#FFFFFF',
+        boxShadow: '0 8px 20px -6px rgba(11, 128, 95, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22)',
+      }
+    : {
+        backgroundColor: activeBrand.colors.accent.hex,
+        color: '#061210',
+      };
+  const pillActiveStyle: React.CSSProperties = isSageMist
+    ? {
+        backgroundImage: 'linear-gradient(135deg, #0D8C68 0%, #086349 100%)',
+        color: '#FFFFFF',
+        boxShadow: '0 6px 16px -6px rgba(11, 128, 95, 0.45)',
+      }
+    : {
+        backgroundColor: activeBrand.colors.accent.hex,
+        color: activeBrand.colors.accent.textDark ? '#061210' : '#FFFFFF',
+      };
+
   // --- Cloud Auth & Storage State ---
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [isAuthLoading, setIsAuthLoading] = useState<boolean>(true);
@@ -1139,12 +1164,12 @@ export const TeleprompterStudioView: React.FC<TeleprompterStudioViewProps> = ({ 
                 <div
                   className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider border"
                   style={{
-                    color: activeBrand.colors.accent.hex,
-                    backgroundColor: `${activeBrand.colors.accent.hex}15`,
-                    borderColor: `${activeBrand.colors.accent.hex}35`,
+                    color: accentText,
+                    backgroundColor: isSageMist ? 'rgba(11, 128, 95, 0.1)' : `${activeBrand.colors.accent.hex}15`,
+                    borderColor: isSageMist ? 'rgba(11, 128, 95, 0.28)' : `${activeBrand.colors.accent.hex}35`,
                   }}
                 >
-                  <Radio className="w-3.5 h-3.5 animate-pulse" style={{ color: activeBrand.colors.accent.hex }} />
+                  <Radio className="w-3.5 h-3.5 animate-pulse" style={{ color: accentText }} />
                   <span>Faceless Screen-Recording Studio · PC & OBS Ready</span>
                 </div>
 
@@ -1171,9 +1196,9 @@ export const TeleprompterStudioView: React.FC<TeleprompterStudioViewProps> = ({ 
                 <span
                   className="text-xs px-2.5 py-1 rounded-lg border font-mono font-bold"
                   style={{
-                    color: activeBrand.colors.accent.hex,
-                    backgroundColor: `${activeBrand.colors.accent.hex}18`,
-                    borderColor: `${activeBrand.colors.accent.hex}35`,
+                    color: accentText,
+                    backgroundColor: isSageMist ? 'rgba(11, 128, 95, 0.1)' : `${activeBrand.colors.accent.hex}18`,
+                    borderColor: isSageMist ? 'rgba(11, 128, 95, 0.28)' : `${activeBrand.colors.accent.hex}35`,
                   }}
                 >
                   {allStories.length} Practice Days (A1–C2)
@@ -1222,9 +1247,11 @@ export const TeleprompterStudioView: React.FC<TeleprompterStudioViewProps> = ({ 
                 className="px-3.5 py-2.5 text-xs font-bold text-stone-200 bg-stone-800 hover:bg-stone-700 active:scale-95 rounded-xl border border-white/10 shadow-sm transition-all flex items-center gap-2"
                 title="View recording workflow and OBS tips"
               >
-                <HelpCircle className="w-4 h-4" style={{ color: activeBrand.colors.accent.hex }} />
+                <HelpCircle className="w-4 h-4" style={{ color: accentText }} />
                 <span>Guide</span>
               </button>
+
+              <ThemeToggle />
 
               {currentUser && (
                 <button
@@ -1238,11 +1265,8 @@ export const TeleprompterStudioView: React.FC<TeleprompterStudioViewProps> = ({ 
 
               <button
                 onClick={() => setIsCleanMode(true)}
-                className="px-5 py-2.5 text-xs font-black rounded-xl shadow-modern-glow active:scale-95 transition-all flex items-center gap-2 hover:scale-[1.02]"
-                style={{
-                  backgroundColor: activeBrand.colors.accent.hex,
-                  color: '#061210',
-                }}
+                className="px-5 py-2.5 text-xs font-black rounded-xl shadow-modern-glow active:scale-95 transition-all flex items-center gap-2 hover:scale-[1.02] hover:brightness-105 cursor-pointer"
+                style={ctaStyle}
                 title="Open fullscreen clean screen recording canvas (F)"
               >
                 <Maximize2 className="w-3.5 h-3.5" />
@@ -1260,15 +1284,8 @@ export const TeleprompterStudioView: React.FC<TeleprompterStudioViewProps> = ({ 
               <div className="flex items-center gap-1.5 shrink-0">
                 <button
                   onClick={() => setSelectedLevelFilter('all')}
-                  style={
-                    selectedLevelFilter === 'all'
-                      ? {
-                          backgroundColor: activeBrand.colors.accent.hex,
-                          color: activeBrand.colors.accent.textDark ? '#061210' : '#FFFFFF',
-                        }
-                      : {}
-                  }
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                  style={selectedLevelFilter === 'all' ? pillActiveStyle : {}}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     selectedLevelFilter === 'all'
                       ? 'shadow-modern-glow font-black'
                       : 'bg-stone-800/80 text-stone-400 hover:text-white hover:bg-stone-700/80 border border-white/5'
@@ -1295,15 +1312,8 @@ export const TeleprompterStudioView: React.FC<TeleprompterStudioViewProps> = ({ 
                           setAudioURL(null);
                         }
                       }}
-                      style={
-                        isActive
-                          ? {
-                              backgroundColor: activeBrand.colors.accent.hex,
-                              color: activeBrand.colors.accent.textDark ? '#061210' : '#FFFFFF',
-                            }
-                          : {}
-                      }
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                      style={isActive ? pillActiveStyle : {}}
+                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                         isActive
                           ? 'shadow-modern-glow font-black'
                           : 'bg-stone-800/80 text-stone-400 hover:text-white hover:bg-stone-700/80 border border-white/5'
@@ -1335,15 +1345,8 @@ export const TeleprompterStudioView: React.FC<TeleprompterStudioViewProps> = ({ 
                         setIsAutoScrolling(false);
                         setAudioURL(null);
                       }}
-                      style={
-                        isSelected
-                          ? {
-                              backgroundColor: activeBrand.colors.accent.hex,
-                              color: activeBrand.colors.accent.textDark ? '#061210' : '#FFFFFF',
-                            }
-                          : {}
-                      }
-                      className={`px-3 py-1.5 rounded-xl font-mono text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
+                      style={isSelected ? pillActiveStyle : {}}
+                      className={`px-3 py-1.5 rounded-xl font-mono text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${
                         isSelected
                           ? 'shadow-modern-glow font-black'
                           : 'bg-stone-800/90 hover:bg-stone-700 text-stone-300 border border-white/5'
@@ -1378,8 +1381,15 @@ export const TeleprompterStudioView: React.FC<TeleprompterStudioViewProps> = ({ 
 
       {/* Clean Screen Recording Watermark & Top Banner */}
       {isCleanMode && (
-        <div className="fixed top-4 right-5 z-40 flex items-center gap-3 select-none pointer-events-none">
-          <div className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-black/60 border border-white/10 backdrop-blur-md shadow-lg">
+        <div className="fixed top-4 right-5 z-40 flex items-center gap-2.5 select-none pointer-events-auto">
+          <ThemeToggle />
+          <div
+            className={`flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border backdrop-blur-md shadow-lg ${
+              isSageMist
+                ? 'bg-[#FBFEFD]/88 border-[#10201B]/14'
+                : 'bg-black/60 border-white/10'
+            }`}
+          >
             <LogoMark brand={activeBrand} size="xs" layout="icon-only" />
             <div className="flex flex-col">
               <span className="text-xs font-extrabold text-white tracking-wider font-brand leading-none">

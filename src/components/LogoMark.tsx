@@ -5,6 +5,7 @@
 
 import React from 'react';
 import { BrandIdentity } from '../types';
+import { useTheme } from '../lib/theme';
 
 interface LogoMarkProps {
   brand: BrandIdentity;
@@ -13,6 +14,7 @@ interface LogoMarkProps {
   showTagline?: boolean;
   accentColor?: string;
   isAnimated?: boolean;
+  forceDark?: boolean;
   className?: string;
 }
 
@@ -23,9 +25,16 @@ export const LogoMark: React.FC<LogoMarkProps> = ({
   showTagline = false,
   accentColor,
   isAnimated = false,
+  forceDark = false,
   className = '',
 }) => {
-  const accent = accentColor || brand.colors.accent.hex;
+  const { isSageMist: contextSageMist } = useTheme();
+  const isSageMist = forceDark ? false : contextSageMist;
+  const baseAccent = accentColor || brand.colors.accent.hex;
+  const accent = isSageMist ? '#0B805F' : baseAccent;
+  const primaryStroke = isSageMist ? 'rgba(16, 32, 27, 0.9)' : 'rgba(255, 255, 255, 0.85)';
+  const contrastBarFill = isSageMist ? '#10201B' : '#FFFFFF';
+  const gradId = isSageMist ? 'spAccentGradLight' : 'spAccentGradDark';
 
   const iconSizes = {
     xs: 24,
@@ -45,7 +54,9 @@ export const LogoMark: React.FC<LogoMarkProps> = ({
         {/* Ambient subtle glow behind mark */}
         {isAnimated && (
           <div
-            className="absolute inset-0 rounded-2xl blur-xl opacity-40 animate-pulse-halo pointer-events-none"
+            className={`absolute inset-0 rounded-2xl blur-xl animate-pulse-halo pointer-events-none ${
+              isSageMist ? 'opacity-25' : 'opacity-40'
+            }`}
             style={{ backgroundColor: accent }}
           />
         )}
@@ -62,14 +73,16 @@ export const LogoMark: React.FC<LogoMarkProps> = ({
             isAnimated ? 'hover:scale-105' : ''
           }`}
           style={{
-            filter: `drop-shadow(0 4px 12px ${accent}25)`,
+            filter: isSageMist
+              ? 'drop-shadow(0 3px 10px rgba(11, 128, 95, 0.28))'
+              : `drop-shadow(0 4px 12px ${accent}25)`,
           }}
         >
           <defs>
-            <linearGradient id="spAccentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="40%" stopColor={accent} />
-              <stop offset="100%" stopColor={accent} />
+            <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor={isSageMist ? '#10201B' : '#FFFFFF'} />
+              <stop offset="45%" stopColor={accent} />
+              <stop offset="100%" stopColor={isSageMist ? '#086147' : accent} />
             </linearGradient>
           </defs>
 
@@ -79,7 +92,7 @@ export const LogoMark: React.FC<LogoMarkProps> = ({
           {/* Continuous Ribbon: S curve flowing into P's forward trajectory */}
           <path
             d="M30 32C30 25.3726 35.3726 20 42 20H56C62.6274 20 68 25.3726 68 32C68 38.6274 62.6274 44 56 44H42C35.3726 44 30 49.3726 30 56C30 62.6274 35.3726 68 42 68H56"
-            stroke="rgba(255, 255, 255, 0.85)"
+            stroke={primaryStroke}
             strokeWidth="7"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -88,7 +101,7 @@ export const LogoMark: React.FC<LogoMarkProps> = ({
           {/* The Progress Loop: P loop interlocking with an ascending vocal accent */}
           <path
             d="M44 44H64C71.732 44 78 50.268 78 58C78 65.732 71.732 72 64 72H46"
-            stroke="url(#spAccentGrad)"
+            stroke={`url(#${gradId})`}
             strokeWidth="7"
             strokeLinecap="round"
           />
@@ -97,7 +110,7 @@ export const LogoMark: React.FC<LogoMarkProps> = ({
           <path
             d="M62 20L78 20M78 20L78 36M78 20L60 38"
             stroke={accent}
-            strokeWidth="4"
+            strokeWidth="4.5"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
@@ -118,7 +131,7 @@ export const LogoMark: React.FC<LogoMarkProps> = ({
             width="3.5"
             height="18"
             rx="1.75"
-            fill="#FFFFFF"
+            fill={contrastBarFill}
             className={isAnimated ? 'animate-wave-bar-2 origin-center' : ''}
           />
           <rect
@@ -136,7 +149,7 @@ export const LogoMark: React.FC<LogoMarkProps> = ({
             width="3.5"
             height="14"
             rx="1.75"
-            fill="#FFFFFF"
+            fill={contrastBarFill}
             className={isAnimated ? 'animate-wave-bar-4 origin-center' : ''}
           />
 

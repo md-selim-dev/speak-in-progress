@@ -450,7 +450,7 @@ export const BannerDesignStudio: React.FC<BannerDesignStudioProps> = ({ activeBr
       <section className="bg-stone-950 border border-white/[0.08] rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl relative">
         {/* Banner Frame (Standard 16:9 responsive display representing the 2560 x 1440 canvas) */}
         <div
-          className={`relative w-full aspect-[16/9] min-h-[220px] sm:min-h-[340px] md:min-h-[440px] max-h-[580px] overflow-hidden flex items-center justify-center transition-all duration-500 select-none p-2 sm:p-4 ${
+          className={`preserve-dark relative w-full aspect-[16/9] min-h-[220px] sm:min-h-[340px] md:min-h-[440px] max-h-[580px] overflow-hidden flex items-center justify-center transition-all duration-500 select-none p-2 sm:p-4 ${
             selectedTheme === 'studio-warmth'
               ? 'bg-[#0E0E14]'
               : selectedTheme === 'architectural-minimal'

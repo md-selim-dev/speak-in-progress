@@ -1058,7 +1058,7 @@ export const ThumbnailDesignStudio: React.FC<ThumbnailDesignStudioProps> = ({ ac
 
             {/* YouTube Player Simulation Overlay */}
             {showYouTubeOverlay && (
-              <div className="absolute inset-0 pointer-events-none z-30 flex flex-col justify-between p-3 sm:p-4">
+              <div className="preserve-dark absolute inset-0 pointer-events-none z-30 flex flex-col justify-between p-3 sm:p-4">
                 <div className="flex items-center justify-between text-white text-[10px] sm:text-xs font-sans drop-shadow-md">
                   <span className="bg-black/60 px-2 py-0.5 rounded backdrop-blur">▶ YouTube Player Preview</span>
                   <span className="bg-red-600/90 text-white font-bold px-1.5 py-0.5 rounded text-[9px]">LIVE FEED</span>

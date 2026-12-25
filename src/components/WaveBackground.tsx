@@ -5,9 +5,12 @@
 
 import React, { useEffect, useRef } from 'react';
 
+import { AppTheme } from '../lib/theme';
+
 interface WaveBackgroundProps {
   accentHex?: string;
   intensity?: 'hero' | 'subtle';
+  theme?: AppTheme;
 }
 
 interface RgbColor {
@@ -99,8 +102,10 @@ function createStarField(count: number): StarParticle[] {
 export const WaveBackground: React.FC<WaveBackgroundProps> = ({
   accentHex = '#10B981',
   intensity = 'hero',
+  theme = 'obsidian',
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const isLight = theme === 'sage-mist';
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -114,10 +119,15 @@ export const WaveBackground: React.FC<WaveBackgroundProps> = ({
     const coolSlate: RgbColor = { r: 62, g: 92, b: 88 };
     const pureSoftWhite: RgbColor = { r: 232, g: 244, b: 240 };
 
-    // Sophisticated, desaturated brand palette (matches Emerald Spark / Cobalt / Amber presets cleanly)
-    const deepShade = mixRgb(charcoal, brandAccent, 0.28);
-    const mutedSage = mixRgb(coolSlate, brandAccent, 0.26);
-    const softHighlight = mixRgb(pureSoftWhite, brandAccent, 0.2);
+    // Light Soft Sage Mist palette vs Obsidian dark palette
+    const sageDeep: RgbColor = { r: 22, g: 82, b: 65 };
+    const sageMid: RgbColor = { r: 63, g: 130, b: 108 };
+    const sageAccent = mixRgb(sageDeep, { r: 11, g: 128, b: 95 }, 0.55);
+    const sageHighlight: RgbColor = { r: 11, g: 128, b: 95 };
+
+    const deepShade = isLight ? mixRgb(sageDeep, brandAccent, 0.16) : mixRgb(charcoal, brandAccent, 0.28);
+    const mutedSage = isLight ? mixRgb(sageMid, brandAccent, 0.15) : mixRgb(coolSlate, brandAccent, 0.26);
+    const softHighlight = isLight ? sageHighlight : mixRgb(pureSoftWhite, brandAccent, 0.2);
 
     const scale = intensity === 'hero' ? 1 : 0.45;
     const speedMult = intensity === 'hero' ? 1 : 0.62;
@@ -149,22 +159,29 @@ export const WaveBackground: React.FC<WaveBackgroundProps> = ({
         const twinkle = 0.62 + 0.38 * Math.sin(t * s.twinkleSpeed + s.phase);
         const alpha = s.baseAlpha * twinkle * (intensity === 'hero' ? 1 : 0.58);
 
-        const col =
-          s.tint === 'accent'
-            ? brandAccent
+        const col = isLight
+          ? s.tint === 'accent'
+            ? sageAccent
             : s.tint === 'soft'
-            ? softHighlight
-            : pureSoftWhite;
+            ? sageMid
+            : sageDeep
+          : s.tint === 'accent'
+          ? brandAccent
+          : s.tint === 'soft'
+          ? softHighlight
+          : pureSoftWhite;
+
+        const particleAlpha = isLight ? Math.min(0.68, alpha * 0.95) : alpha;
 
         ctx.beginPath();
-        ctx.arc(x, y, s.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${col.r}, ${col.g}, ${col.b}, ${alpha})`;
+        ctx.arc(x, y, isLight ? s.radius * 1.15 : s.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${col.r}, ${col.g}, ${col.b}, ${particleAlpha})`;
         ctx.fill();
 
-        if (s.radius > 1.2) {
+        if (s.radius > 1.1) {
           ctx.beginPath();
-          ctx.arc(x, y, s.radius * 2.5, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${col.r}, ${col.g}, ${col.b}, ${alpha * 0.14})`;
+          ctx.arc(x, y, s.radius * 2.8, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${col.r}, ${col.g}, ${col.b}, ${particleAlpha * (isLight ? 0.2 : 0.16)})`;
           ctx.fill();
         }
       }
@@ -238,7 +255,9 @@ export const WaveBackground: React.FC<WaveBackgroundProps> = ({
         ctx.lineTo(topPts[i].x, topPts[i].y);
       }
       ctx.strokeStyle = strokeGrad;
-      ctx.lineWidth = intensity === 'hero' ? 1.05 : 0.85;
+      ctx.lineWidth = isLight
+        ? intensity === 'hero' ? 1.55 : 1.15
+        : intensity === 'hero' ? 1.05 : 0.85;
       ctx.stroke();
     };
 
@@ -270,7 +289,7 @@ export const WaveBackground: React.FC<WaveBackgroundProps> = ({
       const vGrad = ctx.createLinearGradient(0, baseY - amp * 1.4, 0, height);
       vGrad.addColorStop(0, `rgba(${topCol.r}, ${topCol.g}, ${topCol.b}, ${fillAlphaTop * scale})`);
       vGrad.addColorStop(0.5, `rgba(${midCol.r}, ${midCol.g}, ${midCol.b}, ${fillAlphaTop * 0.4 * scale})`);
-      vGrad.addColorStop(1, 'rgba(4, 9, 8, 0)');
+      vGrad.addColorStop(1, isLight ? 'rgba(238, 243, 240, 0)' : 'rgba(4, 9, 8, 0)');
 
       ctx.beginPath();
       ctx.moveTo(0, height);
@@ -344,20 +363,35 @@ export const WaveBackground: React.FC<WaveBackgroundProps> = ({
       // 1. Crisp twinkling starfield tinted softly toward mint-silver & brand accent
       drawStars(timeSec);
 
-      // 2. Curved space-wave ribbons framing below the hero title (obsidian-teal / muted sage / thin accent rim)
-      const midY = height * (intensity === 'hero' ? 0.44 : 0.42);
-      drawSpaceRibbon(timeSec, midY, 120, 18, 1.05, 0.3, 0.24, 34, deepShade, mutedSage, 0.08, 0.16);
-      drawSpaceRibbon(timeSec, midY + 28, 138, 22, 1.32, 2.0, -0.2, 24, mutedSage, deepShade, 0.055, 0.14);
-      drawSpaceRibbon(timeSec, midY + 52, 110, 15, 1.58, 3.8, 0.3, 10, mutedSage, brandAccent, 0.032, 0.18);
+      // 2. Curved space-wave ribbons framing below the hero title
+      const midY = height * (intensity === 'hero' ? 0.42 : 0.4);
+      if (isLight) {
+        drawSpaceRibbon(timeSec, midY, 128, 22, 1.05, 0.3, 0.28, 48, sageMid, sageDeep, 0.16, 0.34);
+        drawSpaceRibbon(timeSec, midY + 34, 144, 26, 1.32, 2.0, -0.22, 34, sageDeep, sageMid, 0.12, 0.28);
+        drawSpaceRibbon(timeSec, midY + 62, 114, 18, 1.58, 3.8, 0.34, 16, sageMid, sageAccent, 0.095, 0.36);
 
-      // 3. Fine orbital contour threads adding deep-space depth
-      drawOrbitContour(timeSec, height * 0.16, 175, 11, 0.9, 0.6, 0.14, mutedSage, 0.11);
-      drawOrbitContour(timeSec, height * 0.59, 95, 15, 1.25, 2.4, -0.18, brandAccent, 0.09);
+        // 3. Fine orbital contour threads adding airy botanical depth
+        drawOrbitContour(timeSec, height * 0.14, 175, 13, 0.9, 0.6, 0.16, sageMid, 0.3);
+        drawOrbitContour(timeSec, height * 0.57, 98, 18, 1.25, 2.4, -0.2, sageAccent, 0.26);
 
-      // 4. Rolling obsidian-teal horizon waves along the bottom viewport
-      drawCosmicHorizon(timeSec, height * 0.73, 24, 0.85, 0.5, 0.18, deepShade, mutedSage, 0.1, 0.13);
-      drawCosmicHorizon(timeSec, height * 0.81, 28, 1.12, 2.2, -0.22, mutedSage, deepShade, 0.068, 0.14);
-      drawCosmicHorizon(timeSec, height * 0.89, 22, 1.38, 4.1, 0.26, mutedSage, brandAccent, 0.048, 0.15);
+        // 4. Rolling soft eucalyptus horizon waves along the bottom viewport
+        drawCosmicHorizon(timeSec, height * 0.68, 28, 0.85, 0.5, 0.22, sageMid, sageDeep, 0.18, 0.3);
+        drawCosmicHorizon(timeSec, height * 0.78, 30, 1.12, 2.2, -0.24, sageDeep, sageMid, 0.13, 0.28);
+        drawCosmicHorizon(timeSec, height * 0.87, 24, 1.38, 4.1, 0.28, sageMid, sageAccent, 0.1, 0.3);
+      } else {
+        drawSpaceRibbon(timeSec, midY, 120, 18, 1.05, 0.3, 0.24, 34, deepShade, mutedSage, 0.08, 0.16);
+        drawSpaceRibbon(timeSec, midY + 28, 138, 22, 1.32, 2.0, -0.2, 24, mutedSage, deepShade, 0.055, 0.14);
+        drawSpaceRibbon(timeSec, midY + 52, 110, 15, 1.58, 3.8, 0.3, 10, mutedSage, brandAccent, 0.032, 0.18);
+
+        // 3. Fine orbital contour threads adding deep-space depth
+        drawOrbitContour(timeSec, height * 0.16, 175, 11, 0.9, 0.6, 0.14, mutedSage, 0.11);
+        drawOrbitContour(timeSec, height * 0.59, 95, 15, 1.25, 2.4, -0.18, brandAccent, 0.09);
+
+        // 4. Rolling obsidian-teal horizon waves along the bottom viewport
+        drawCosmicHorizon(timeSec, height * 0.73, 24, 0.85, 0.5, 0.18, deepShade, mutedSage, 0.1, 0.13);
+        drawCosmicHorizon(timeSec, height * 0.81, 28, 1.12, 2.2, -0.22, mutedSage, deepShade, 0.068, 0.14);
+        drawCosmicHorizon(timeSec, height * 0.89, 22, 1.38, 4.1, 0.26, mutedSage, brandAccent, 0.048, 0.15);
+      }
     };
 
     const startTime = performance.now();
@@ -417,49 +451,58 @@ export const WaveBackground: React.FC<WaveBackgroundProps> = ({
         reducedMotionQuery.removeEventListener('change', handleReducedMotionChange);
       }
     };
-  }, [accentHex, intensity]);
+  }, [accentHex, intensity, isLight]);
 
   return (
     <div
       aria-hidden="true"
       className="fixed inset-0 z-0 pointer-events-none overflow-hidden select-none"
     >
-      {/* Subtle desaturated teal-slate side glows on wings (matches brand, never washes out the title) */}
+      {/* Subtle desaturated teal-slate side glows on wings */}
       <div
-        className="absolute -top-28 -left-24 w-[52vw] max-w-[720px] h-[360px] rounded-full blur-[140px] transition-colors duration-1000"
+        className="absolute -top-28 -left-24 w-[52vw] max-w-[720px] h-[360px] rounded-full blur-[130px] transition-colors duration-1000"
         style={{
-          backgroundColor: accentHex,
-          opacity: intensity === 'hero' ? 0.065 : 0.03,
+          backgroundColor: isLight ? '#7BB8A2' : accentHex,
+          opacity: isLight
+            ? intensity === 'hero' ? 0.38 : 0.22
+            : intensity === 'hero' ? 0.065 : 0.03,
         }}
       />
       <div
-        className="absolute -top-24 -right-24 w-[50vw] max-w-[700px] h-[350px] rounded-full blur-[140px]"
+        className="absolute -top-24 -right-24 w-[50vw] max-w-[700px] h-[350px] rounded-full blur-[130px]"
         style={{
-          backgroundColor: '#2E5C55',
-          opacity: intensity === 'hero' ? 0.12 : 0.05,
+          backgroundColor: isLight ? '#A1CEBE' : '#2E5C55',
+          opacity: isLight
+            ? intensity === 'hero' ? 0.44 : 0.26
+            : intensity === 'hero' ? 0.12 : 0.05,
         }}
       />
 
       {/* Quiet brand accent glow at the distant bottom horizon */}
       <div
-        className="absolute -bottom-36 left-1/2 -translate-x-1/2 w-[90vw] max-w-[1100px] h-[280px] rounded-full blur-[140px] transition-colors duration-1000"
+        className="absolute -bottom-32 left-1/2 -translate-x-1/2 w-[90vw] max-w-[1100px] h-[300px] rounded-full blur-[130px] transition-colors duration-1000"
         style={{
-          backgroundColor: accentHex,
-          opacity: intensity === 'hero' ? 0.075 : 0.035,
+          backgroundColor: isLight ? '#76B59E' : accentHex,
+          opacity: isLight
+            ? intensity === 'hero' ? 0.42 : 0.24
+            : intensity === 'hero' ? 0.075 : 0.035,
         }}
       />
 
-      {/* Animated brand-matched space waves & subtle starfield */}
+      {/* Animated brand-matched space waves & subtle starfield/mist */}
       <canvas ref={canvasRef} className="w-full h-full block" />
 
-      {/* Clean obsidian contrast pocket behind the hero headline so titles stay razor-sharp */}
+      {/* Clean contrast pocket behind the hero headline so titles stay razor-sharp */}
       <div
         className="absolute inset-0"
         style={{
-          background:
-            intensity === 'hero'
-              ? 'radial-gradient(ellipse 68% 36% at 50% 24%, rgba(4, 9, 8, 0.78) 0%, rgba(4, 9, 8, 0.2) 65%, transparent 100%)'
-              : 'radial-gradient(ellipse 75% 45% at 50% 22%, rgba(4, 9, 8, 0.45) 0%, transparent 100%)',
+          background: isLight
+            ? intensity === 'hero'
+              ? 'radial-gradient(ellipse 58% 30% at 50% 21%, rgba(238, 243, 240, 0.54) 0%, rgba(238, 243, 240, 0.14) 68%, transparent 100%)'
+              : 'radial-gradient(ellipse 68% 36% at 50% 20%, rgba(238, 243, 240, 0.28) 0%, transparent 100%)'
+            : intensity === 'hero'
+            ? 'radial-gradient(ellipse 68% 36% at 50% 24%, rgba(4, 9, 8, 0.78) 0%, rgba(4, 9, 8, 0.2) 65%, transparent 100%)'
+            : 'radial-gradient(ellipse 75% 45% at 50% 22%, rgba(4, 9, 8, 0.45) 0%, transparent 100%)',
         }}
       />
     </div>

@@ -117,5 +117,232 @@
   background-size: 28px 28px;
 }
 
+/* Smooth theme switch transition on root */
+body {
+  transition: background-color 320ms cubic-bezier(0.22, 1, 0.36, 1), color 260ms ease;
+}
 
+/* ==========================================================================
+   Soft Sage Mist Theme (Eye-pleasing light alternative to Obsidian Dark)
+   Activated via <html data-theme="sage-mist">
+   ========================================================================== */
+html[data-theme="sage-mist"] {
+  color-scheme: light;
+
+  /* Remap Tailwind v4 stone palette into crisp porcelain-sage cards & recessed sage wells */
+  --color-stone-950: #e5eee9;
+  --color-stone-900: #fbfefd;
+  --color-stone-800: #dce7e0;
+  --color-stone-700: #bdd1c6;
+  --color-stone-600: #627d74;
+  --color-stone-500: #4c675e;
+  --color-stone-400: #3d584f;
+  --color-stone-300: #264038;
+  --color-stone-200: #182e27;
+  --color-stone-100: #0f1f1a;
+
+  /* Deepen emerald accents for crisp light-mode contrast & soothing eucalyptus washes */
+  --color-emerald-950: #d1eae0;
+  --color-emerald-900: #b8ddcd;
+  --color-emerald-800: #93c6b1;
+  --color-emerald-600: #08694e;
+  --color-emerald-500: #0b805f;
+  --color-emerald-400: #097154;
+  --color-emerald-300: #075b43;
+  --color-emerald-200: #064b37;
+
+  /* Refine semantic warning/error accents for comfortable readability */
+  --color-amber-950: #f4e8d2;
+  --color-amber-400: #9a5b06;
+  --color-amber-300: #854d05;
+  --color-red-400: #b42318;
+  --color-red-300: #9f1f16;
+  --color-slate-400: #425b53;
+}
+
+html[data-theme="sage-mist"] body {
+  background-color: #e8f0ec;
+  color: #0f1f1a;
+}
+
+/* Core obsidian hex backgrounds -> Soft Sage Mist surfaces */
+html[data-theme="sage-mist"] .bg-\[\#040908\],
+html[data-theme="sage-mist"] .bg-\[\#030705\] {
+  background-color: #e8f0ec;
+}
+
+html[data-theme="sage-mist"] .bg-\[\#060b09\] {
+  background-color: #fbfefd;
+}
+
+html[data-theme="sage-mist"] .bg-\[\#040908\]\/82 {
+  background-color: rgba(232, 240, 236, 0.84);
+}
+
+/* Scrollbars */
+html[data-theme="sage-mist"] ::-webkit-scrollbar-track {
+  background: rgba(215, 228, 221, 0.8);
+}
+
+html[data-theme="sage-mist"] ::-webkit-scrollbar-thumb {
+  background: rgba(45, 92, 76, 0.28);
+}
+
+html[data-theme="sage-mist"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(11, 128, 95, 0.5);
+}
+
+/* Shadows & Subtle Dot Grid */
+html[data-theme="sage-mist"] .shadow-modern-glow {
+  box-shadow: 0 10px 24px -6px rgba(11, 128, 95, 0.36), 0 4px 10px -4px rgba(16, 32, 27, 0.14);
+}
+
+html[data-theme="sage-mist"] .shadow-card-elevated {
+  box-shadow: 0 12px 32px -12px rgba(16, 32, 27, 0.14), 0 0 0 1px rgba(16, 32, 27, 0.08);
+}
+
+html[data-theme="sage-mist"] .shadow-card-hover {
+  box-shadow: 0 20px 40px -14px rgba(16, 32, 27, 0.16), 0 0 0 1px rgba(11, 128, 95, 0.28);
+}
+
+html[data-theme="sage-mist"] .shadow-badge-inset {
+  box-shadow: inset 0 1px 2px 0 rgba(16, 32, 27, 0.08);
+}
+
+html[data-theme="sage-mist"] .bg-modern-grid {
+  background-image: radial-gradient(circle at 1px 1px, rgba(16, 32, 27, 0.07) 1px, transparent 0);
+}
+
+/* Primary pine-black text replacing text-white (except solid accent/dark buttons & video mockups) */
+html[data-theme="sage-mist"] .text-white:not(.preserve-white):not(.bg-red-600):not(.bg-red-500):not(.bg-emerald-500):not(.bg-emerald-600):not(.bg-amber-500):not(.bg-black):not(.bg-black\/80):not(.bg-black\/85):not(.bg-black\/90) {
+  color: #0f1f1a;
+}
+
+html[data-theme="sage-mist"] .hover\:text-white:hover:not(.preserve-white):not(.bg-red-600):not(.bg-emerald-500) {
+  color: #071913;
+}
+
+/* Preserve crisp white labels inside solid emerald/red action buttons */
+html[data-theme="sage-mist"] .bg-emerald-500.text-stone-950,
+html[data-theme="sage-mist"] .bg-emerald-400.text-stone-950,
+html[data-theme="sage-mist"] .bg-emerald-500.text-black,
+html[data-theme="sage-mist"] .bg-emerald-400.text-black,
+html[data-theme="sage-mist"] .bg-emerald-500.text-white,
+html[data-theme="sage-mist"] .bg-emerald-600.text-white,
+html[data-theme="sage-mist"] .bg-red-600,
+html[data-theme="sage-mist"] .bg-red-600 .text-white,
+html[data-theme="sage-mist"] .bg-black\/85 .text-white,
+html[data-theme="sage-mist"] .bg-black\/90.text-white,
+html[data-theme="sage-mist"] .bg-black\/80.text-white,
+html[data-theme="sage-mist"] .bg-black\/60 .text-white {
+  color: #ffffff;
+}
+
+/* Crisp pine-charcoal hairline borders replacing white/* borders */
+html[data-theme="sage-mist"] .border-white\/5,
+html[data-theme="sage-mist"] .border-white\/\[0\.04\],
+html[data-theme="sage-mist"] .border-white\/\[0\.05\],
+html[data-theme="sage-mist"] .border-white\/\[0\.06\] {
+  border-color: rgba(16, 32, 27, 0.1);
+}
+
+html[data-theme="sage-mist"] .border-white\/\[0\.08\],
+html[data-theme="sage-mist"] .border-white\/\[0\.09\],
+html[data-theme="sage-mist"] .border-white\/10,
+html[data-theme="sage-mist"] .border-white\/\[0\.1\],
+html[data-theme="sage-mist"] .border-white\/\[0\.12\] {
+  border-color: rgba(16, 32, 27, 0.14);
+}
+
+html[data-theme="sage-mist"] .border-white\/15,
+html[data-theme="sage-mist"] .border-white\/20,
+html[data-theme="sage-mist"] .hover\:border-white\/20:hover {
+  border-color: rgba(16, 32, 27, 0.24);
+}
+
+/* Subtle translucent sage-pine tints replacing white/* washes */
+html[data-theme="sage-mist"] .bg-white\/\[0\.02\],
+html[data-theme="sage-mist"] .bg-white\/\[0\.03\],
+html[data-theme="sage-mist"] .bg-white\/\[0\.04\],
+html[data-theme="sage-mist"] .bg-white\/\[0\.05\],
+html[data-theme="sage-mist"] .bg-white\/5 {
+  background-color: rgba(16, 32, 27, 0.04);
+}
+
+html[data-theme="sage-mist"] .bg-white\/\[0\.06\],
+html[data-theme="sage-mist"] .bg-white\/\[0\.07\],
+html[data-theme="sage-mist"] .bg-white\/\[0\.08\],
+html[data-theme="sage-mist"] .bg-white\/10,
+html[data-theme="sage-mist"] .hover\:bg-white\/\[0\.03\]:hover,
+html[data-theme="sage-mist"] .hover\:bg-white\/\[0\.04\]:hover,
+html[data-theme="sage-mist"] .hover\:bg-white\/\[0\.05\]:hover,
+html[data-theme="sage-mist"] .hover\:bg-white\/\[0\.07\]:hover {
+  background-color: rgba(16, 32, 27, 0.07);
+}
+
+/* Airy frosted scrim for full-screen modals instead of harsh pitch black */
+html[data-theme="sage-mist"] .fixed.inset-0.bg-black\/85,
+html[data-theme="sage-mist"] .fixed.inset-0.bg-black\/90 {
+  background-color: rgba(16, 32, 27, 0.34);
+}
+
+/* Keep form inputs crisp & readable inside Soft Sage Mist */
+html[data-theme="sage-mist"] input,
+html[data-theme="sage-mist"] textarea,
+html[data-theme="sage-mist"] select {
+  color: #10201b;
+}
+
+html[data-theme="sage-mist"] input::placeholder,
+html[data-theme="sage-mist"] textarea::placeholder {
+  color: #6b857c;
+}
+
+/* YouTube Subscribe button mockup in Soft Sage Mist */
+html[data-theme="sage-mist"] .bg-white.text-stone-950:not(.preserve-dark *) {
+  background-color: #0f1f1a;
+  color: #ffffff;
+}
+
+/* Soften dark translucent pill backgrounds inside light UI (outside artwork mockups) */
+html[data-theme="sage-mist"] .bg-black\/20:not(.preserve-dark *),
+html[data-theme="sage-mist"] .bg-black\/25:not(.preserve-dark *) {
+  background-color: rgba(16, 32, 27, 0.1);
+}
+
+/* Active white border underline tabs (e.g., YouTube channel mockup) */
+html[data-theme="sage-mist"] .border-white:not(.preserve-dark *) {
+  border-color: #0f1f1a;
+}
+
+/* Subtle selection tint matching Soft Sage Mist */
+html[data-theme="sage-mist"] ::selection {
+  background-color: rgba(11, 128, 95, 0.18);
+  color: #0b2019;
+}
+
+/* Keep nested dark YouTube artwork previews (banners, thumbnails, watermarks, video player) true dark */
+html[data-theme="sage-mist"] .preserve-dark,
+html[data-theme="sage-mist"] .preserve-dark .text-white,
+html[data-theme="sage-mist"] .preserve-dark .hover\:text-white:hover {
+  color: #ffffff;
+}
+
+html[data-theme="sage-mist"] .preserve-dark .text-stone-300 {
+  color: #d6d3d1;
+}
+
+html[data-theme="sage-mist"] .preserve-dark .text-stone-400 {
+  color: #a8a29e;
+}
+
+html[data-theme="sage-mist"] .preserve-dark .bg-stone-950\/60 {
+  background-color: rgba(12, 10, 9, 0.6);
+}
+
+html[data-theme="sage-mist"] .preserve-dark .border-white\/10,
+html[data-theme="sage-mist"] .preserve-dark .border-white\/20,
+html[data-theme="sage-mist"] .preserve-dark .border-white\/15 {
+  border-color: rgba(255, 255, 255, 0.14);
+}
 

@@ -440,7 +440,7 @@ export const ChannelMockupView: React.FC<ChannelMockupViewProps> = ({ activeBran
                 >
                   {/* High Quality Thumbnail Card */}
                   <div
-                    className="relative w-full aspect-video border-b border-white/[0.08] p-4 flex flex-col justify-between overflow-hidden select-none"
+                    className="preserve-dark relative w-full aspect-video border-b border-white/[0.08] p-4 flex flex-col justify-between overflow-hidden select-none"
                     style={{
                       backgroundColor: '#030B09',
                       backgroundImage: `radial-gradient(circle at 35% 45%, ${activeBrand.colors.accent.hex}22 0%, #030B09 100%)`,
@@ -460,7 +460,7 @@ export const ChannelMockupView: React.FC<ChannelMockupViewProps> = ({ activeBran
 
                       {/* Standalone Brand Logo in Thumbnail Corner */}
                       <div className="p-1 rounded-xl bg-stone-950/60 backdrop-blur-sm border border-white/10 shadow-lg">
-                        <LogoMark brand={activeBrand} size="xs" layout="icon-only" isAnimated={false} />
+                        <LogoMark brand={activeBrand} size="xs" layout="icon-only" isAnimated={false} forceDark={true} />
                       </div>
                     </div>
 
